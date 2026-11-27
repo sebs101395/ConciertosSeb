@@ -1,4 +1,5 @@
-"""La Tiquetera source: one search page per city (category 1 = concerts); the page's city is the event's city."""
+"""La Tiquetera source: one search page per city (category 1 = concerts). The event's own town (card tag, then
+JSON-LD address) decides its city; events outside Medellín and Bogotá (e.g. Chía on the Bogotá page) are dropped."""
 import json
 import re
 import time
@@ -9,12 +10,21 @@ from urllib.parse import urljoin
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
-from conciertos.model import Event, make_id
+from conciertos.model import Event, make_id, norm_city
 
 NAME = "latiquetera"
 BASE = "https://latiquetera.com"
 CITIES = {"Medellín": "medellin", "Bogotá": "bogota"}
 REFETCH = timedelta(days=7)
+_KNOWN = {norm_city(c): c for c in CITIES}
+
+
+def town_city(town: str | None) -> str | None:
+    """'Chía, CDN' / 'Medellín' -> our city name, '' for another town, None when no town is given."""
+    t = norm_city((town or "").split(",")[0])
+    if not t:
+        return None
+    return _KNOWN.get(t, "")
 
 
 def fetch(client: httpx.Client) -> dict[str, str]:
@@ -37,12 +47,16 @@ def parse(html: str, city: str) -> list[Event]:
         if t is None or a is None:
             continue
         title = t.text(strip=True)
+        tag = card.css_first("div.item-box-tags span")
+        own = town_city(tag.text(strip=True) if tag is not None else None)
+        if own == "":
+            continue  # the card names another town
         url = urljoin(BASE + "/", a.attributes["href"].strip())
         events.append(
             Event(
-                id=make_id(NAME, url, title, city),
+                id=make_id(NAME, url, title, own or city),
                 source=NAME,
-                city=city,
+                city=own or city,
                 title=title,
                 venue="La Tiquetera",
                 date_raw=(d.text(strip=True) if d is not None else "") or "Consultar fecha",
@@ -69,9 +83,10 @@ def _jsonld_event(page: HTMLParser) -> dict | None:
 
 def parse_detail(html: str) -> dict:
     """Pure: detail html -> date (ISO|None), time, venue, price_min, currency, image, date_status, status.
-    Date and time are the JSON-LD startDate as written (local, -05:00 offset ignored). The city is never read."""
+    Date and time are the JSON-LD startDate as written (local, -05:00 offset ignored). town: addressLocality,
+    else the last comma part of streetAddress when it has no digits, else None."""
     page = HTMLParser(html)
-    out = {"date": None, "time": None, "venue": None, "price_min": None, "currency": "COP",
+    out = {"date": None, "time": None, "venue": None, "town": None, "price_min": None, "currency": "COP",
            "image": None, "date_status": "parse_failed", "status": "active"}
     ev = _jsonld_event(page)
     if ev is not None:
@@ -80,6 +95,11 @@ def parse_detail(html: str) -> dict:
             out["date"], out["time"], out["date_status"] = m.group(1), m.group(2), "ok"
         loc = ev.get("location")
         out["venue"] = (loc.get("name") or None) if isinstance(loc, dict) else None
+        addr = loc.get("address") if isinstance(loc, dict) else None
+        if isinstance(addr, dict):
+            street = str(addr.get("streetAddress") or "")
+            town = str(addr.get("addressLocality") or (street.rsplit(",", 1)[-1] if "," in street else ""))
+            out["town"] = town.strip() if town.strip() and not re.search(r"\d", town) else None
         img = ev.get("image")
         out["image"] = (img[0] if isinstance(img, list) and img else img) or None
     # tiers whose name cell says "Finalizado" are past (not sold-out, not buyable): skip them
@@ -113,7 +133,7 @@ def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: s
            sleep=time.sleep) -> list[Event]:
     """Add detail fields. GET a detail page only when prev is missing, never fetched or >7 days old;
     otherwise copy the cached fields. An organizer page costs one extra GET (its first event).
-    Errors become date_status, never raise."""
+    Errors become date_status, never raise. An event whose detail address names another town is dropped."""
     now, out, fetched = datetime.fromisoformat(now_iso), [], False
     for e in events:
         prev = previous.get(e.id)
@@ -145,6 +165,8 @@ def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: s
         except Exception:
             out.append(_keep(e, prev, "parse_failed"))
             continue
+        if town_city(d.pop("town")) not in (None, e.city):
+            continue  # the detail page places it in another town: not stored
         venue = d.pop("venue") or e.venue
         out.append(replace(e, venue=venue, detail_fetched=now_iso, **d))
     return out
