@@ -1,2 +1,5 @@
 # Research reports -- this phase
 # id | task | title | tags | agent | date | lines
+R1.1-001 | phase 1.2 plan, Interfaces section (src/conciertos/** and tests/**) | Concert tracker package interfaces (for phase 1.2 Interfaces section) | conciertos, interfaces, store, merge, event-id, health, sources, telegram, tests | retriever-code | 2026-11-27 | 84 lines
+R1.1-002 | what phase 1.2 (dates, venues, prices, cross-source dedupe, removed-event marking, new id scheme) needs from 1.1 (T1-T10, PhaseEnd, decisions, cloud-probe) | Phase 1.1 task summaries: inputs for phase 1.2 planning | phase-1.2, phase-1.1, tuboleta, ticketmaster, latiquetera, store, telegram, event-id, health, dedupe | retriever-digest | 2026-11-27 | 34 lines
+R1.1-003 | Phase 1.2 plan, concert tracker detail-page fetches (TuBoleta, Ticketmaster CO, La Tiquetera) | Colombia ticket sites: where event date/venue/price/sold-out live on detail pages | research, scraping, colombia, tuboleta, ticketmaster, latiquetera, robots | retriever-web | 2026-11-27 | 51 lines
