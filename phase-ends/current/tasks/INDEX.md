@@ -9,3 +9,4 @@ T6 | done | La Tiquetera real venue, date and price from event pages | - | tasks
 T7 | done | one record per concert across ticket sites | - | tasks/T7.md | logs/T7.md | R1.1-001,R1.1-002
 T8 | done | mark removed, past and sold-out concerts | - | tasks/T8.md | logs/T8.md | R1.1-002,R1.1-003
 T9 | review | Telegram alert for the new record and a real send | - | tasks/T9.md | logs/T9.md | R1.1-001,R1.1-002
+T10 | review | milestone run on the PC | - | tasks/T10.md | logs/T10.md | -
