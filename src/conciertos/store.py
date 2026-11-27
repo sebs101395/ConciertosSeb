@@ -10,10 +10,10 @@ from dataclasses import asdict, fields, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from conciertos.model import Event
+from conciertos.model import Event, make_id
 
 BOGOTA = timezone(timedelta(hours=-5), "America/Bogota")  # no DST in Colombia
-VERSION = 1
+VERSION = 2
 
 
 def now_iso() -> str:
@@ -26,7 +26,22 @@ def load(path: Path) -> dict | None:
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
     names = {f.name for f in fields(Event)}
-    data["events"] = [Event(**{k: v for k, v in e.items() if k in names}) for e in data["events"]]
+    events = []
+    for e in data["events"]:
+        kw = {k: v for k, v in e.items() if k in names}
+        if "links" in kw:
+            kw["links"] = tuple(kw["links"])
+        events.append(Event(**kw))
+    if data.get("version", 1) < 2:  # v1: ids were title-based; rebuild, keep earliest first_seen
+        merged: dict[str, Event] = {}
+        for e in events:
+            nid = make_id(e.source, e.url, e.title, e.city)
+            old = merged.get(nid)
+            if old is not None and old.first_seen <= e.first_seen:
+                continue
+            merged[nid] = replace(e, id=nid)
+        events = list(merged.values())
+    data["events"] = events
     return data
 
 

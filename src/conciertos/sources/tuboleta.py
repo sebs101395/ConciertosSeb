@@ -1,11 +1,9 @@
 """TuBoleta source: one search page per city (category 26838, conciertos)."""
-import hashlib
-import re
 
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
-from conciertos.model import Event
+from conciertos.model import Event, make_id
 
 NAME = "tuboleta"
 CITIES = {"Medellín": 12030, "Bogotá": 12012}
@@ -23,11 +21,6 @@ def fetch(client: httpx.Client) -> dict[str, str]:
     return out
 
 
-def _event_id(title: str, city: str) -> str:
-    clean = re.sub(r"[^a-z0-9]", "", f"{NAME}-{city}-{title}".lower())
-    return hashlib.md5(clean.encode("utf-8")).hexdigest()[:16]
-
-
 def parse(html: str, city: str) -> list[Event]:
     """Pure: html -> events. A queue/bot page has no cards -> []."""
     events = []
@@ -39,15 +32,16 @@ def parse(html: str, city: str) -> list[Event]:
         title, venue = t.text(strip=True), v.text(strip=True)
         d = card.css_first("span.fs-7.fw-bold.d-block.d-md-none")
         date = d.text(strip=True) if d is not None else ""
+        url = BASE + card.attributes["href"].strip()
         events.append(
             Event(
-                id=_event_id(title, city),
+                id=make_id(NAME, url, title, city),
                 source=NAME,
                 city=city,
                 title=title,
                 venue=venue or "Por definir",
                 date_raw=date or "Consultar fecha",
-                url=BASE + card.attributes["href"].strip(),
+                url=url,
                 first_seen="",
                 last_seen="",
             )

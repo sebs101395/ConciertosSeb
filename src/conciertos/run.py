@@ -20,6 +20,7 @@ def scrape(mod, client: httpx.Client) -> tuple[list | None, dict]:
     except Exception as exc:
         error = " ".join(f"{type(exc).__name__}: {exc}".split())[:120]
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": error}
+    found = list({e.id: e for e in reversed(found)}.values())[::-1]  # de-dup by id, first wins
     if not found:
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": "0 results"}
     return found, {"source": mod.NAME, "status": "OK", "count": len(found), "error": ""}

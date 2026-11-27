@@ -1,11 +1,10 @@
 """Ticketmaster Colombia source: one concerts page, filtered to Bogotá/Medellín by the card's city."""
-import hashlib
 import re
 
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
-from conciertos.model import Event
+from conciertos.model import Event, make_id
 
 NAME = "ticketmaster"
 BASE = "https://www.ticketmaster.co/"
@@ -18,11 +17,6 @@ def fetch(client: httpx.Client) -> dict[str, str]:
     r = client.get(BASE + "page/CONCIERTOS")
     r.raise_for_status()
     return {"all": r.text}
-
-
-def _event_id(title: str, city: str) -> str:
-    clean = re.sub(r"[^a-z0-9]", "", f"{NAME}-{city}-{title}".lower())
-    return hashlib.md5(clean.encode("utf-8")).hexdigest()[:16]
 
 
 def parse(html: str, city: str) -> list[Event]:
@@ -43,15 +37,16 @@ def parse(html: str, city: str) -> list[Event]:
         else:
             continue
         title = t.text(strip=True)
+        url = BASE + a.attributes["href"].strip().replace("../", "")
         events.append(
             Event(
-                id=_event_id(title, norm),
+                id=make_id(NAME, url, title, norm),
                 source=NAME,
                 city=norm,
                 title=title,
                 venue=f"Ver en boletería ({raw})",
                 date_raw=(d.text(strip=True) if d is not None else "") or "Consultar fecha",
-                url=BASE + a.attributes["href"].strip().replace("../", ""),
+                url=url,
                 first_seen="",
                 last_seen="",
             )

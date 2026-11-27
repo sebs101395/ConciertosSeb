@@ -1,12 +1,10 @@
 """La Tiquetera source: one search page per city (category 1 = concerts); the page's city is the event's city."""
-import hashlib
-import re
 from urllib.parse import urljoin
 
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
-from conciertos.model import Event
+from conciertos.model import Event, make_id
 
 NAME = "latiquetera"
 BASE = "https://latiquetera.com"
@@ -23,11 +21,6 @@ def fetch(client: httpx.Client) -> dict[str, str]:
     return out
 
 
-def _event_id(title: str, city: str) -> str:
-    clean = re.sub(r"[^a-z0-9]", "", f"{NAME}-{city}-{title}".lower())
-    return hashlib.md5(clean.encode("utf-8")).hexdigest()[:16]
-
-
 def parse(html: str, city: str) -> list[Event]:
     """Pure: html of one city's search page -> events for `city`."""
     events = []
@@ -38,15 +31,16 @@ def parse(html: str, city: str) -> list[Event]:
         if t is None or a is None:
             continue
         title = t.text(strip=True)
+        url = urljoin(BASE + "/", a.attributes["href"].strip())
         events.append(
             Event(
-                id=_event_id(title, city),
+                id=make_id(NAME, url, title, city),
                 source=NAME,
                 city=city,
                 title=title,
                 venue="La Tiquetera",
                 date_raw=(d.text(strip=True) if d is not None else "") or "Consultar fecha",
-                url=urljoin(BASE + "/", a.attributes["href"].strip()),
+                url=url,
                 first_seen="",
                 last_seen="",
             )
