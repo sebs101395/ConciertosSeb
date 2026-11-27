@@ -5,3 +5,4 @@ T2 | done | `conciertos scheduled` command: log, lock, catch-up, alerts | - | ta
 T3 | done | merge "n.° 12" titles: number markers and trailing parenthesis | - | tasks/T3.md | logs/T3.md | -
 T4 | done | install, status and remove script for the scheduled task | - | tasks/T4.md | logs/T4.md | -
 T5 | done | docs: scheduling guide, card, decisions, generation plan fixes | - | tasks/T5.md | logs/T5.md | -
+T6 | review | developer installs the real scheduled task | - | tasks/T6.md | logs/T6.md | -
