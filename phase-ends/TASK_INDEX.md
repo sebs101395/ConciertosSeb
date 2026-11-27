@@ -21,3 +21,17 @@
 1.2 | T9 | review | Telegram alert for the new record and a real send | - | phase-1.2/tasks/T9.md | phase-1.2/logs/T9.md | R1.1-001,R1.1-002
 1.2 | T10 | review | milestone run on the PC | - | phase-1.2/tasks/T10.md | phase-1.2/logs/T10.md | -
 1.2 | T11 | done | phase cleanup | - | phase-1.2/tasks/T11.md | phase-1.2/logs/T11.md | -
+1.3 | T1 | done | source toggles in sources.toml, one registry, UNIQUE count per source | - | phase-1.3/tasks/T1.md | phase-1.3/logs/T1.md | -
+1.3 | T2 | done | drop La Tiquetera events outside Medellín and Bogotá (Chía) | - | phase-1.3/tasks/T2.md | phase-1.3/logs/T2.md | R1.1-001,R1.1-002
+1.3 | T3 | review | titles command and by-eye spot-check of merged 0 | - | phase-1.3/tasks/T3.md | phase-1.3/logs/T3.md | -
+1.3 | T4 | done | cookbook entry for per-host spacing through an httpx request hook | - | phase-1.3/tasks/T4.md | phase-1.3/logs/T4.md | R1.1-002
+1.3 | T5 | done | GENERATION_PLAN wording to PC scheduling | - | phase-1.3/tasks/T5.md | phase-1.3/logs/T5.md | -
+1.3 | T6 | done | Teatro Metropolitano source (Medellín) | - | phase-1.3/tasks/T6.md | phase-1.3/logs/T6.md | R1.1-004
+1.3 | T7 | done | Plaza Mayor source (Medellín, JSON) | - | phase-1.3/tasks/T7.md | phase-1.3/logs/T7.md | R1.1-004
+1.3 | T8 | done | El Corazón de Bogotá (Movistar Arena) source | - | phase-1.3/tasks/T8.md | phase-1.3/logs/T8.md | R1.1-003,R1.1-002
+1.3 | T9 | done | Idartes agenda source (Bogotá) | - | phase-1.3/tasks/T9.md | phase-1.3/logs/T9.md | R1.1-003
+1.3 | T10 | done | Comfama agenda source (Medellín), if its check passes | - | phase-1.3/tasks/T10.md | phase-1.3/logs/T10.md | R1.1-004
+1.3 | T11 | done | Teatro Mayor source (Bogotá), if the PC can read it | - | phase-1.3/tasks/T11.md | phase-1.3/logs/T11.md | R1.1-003
+1.3 | T12 | review | milestone run on the PC | - | phase-1.3/tasks/T12.md | phase-1.3/logs/T12.md | -
+1.3 | T13 | done | phase cleanup | - | phase-1.3/tasks/T13.md | phase-1.3/logs/T13.md | -
+1.3 | T14 | done | Drop La Tiquetera events whose title names a town outside Medellín/Bogotá | - | phase-1.3/tasks/T14.md | phase-1.3/logs/T14.md | -

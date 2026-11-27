@@ -6,8 +6,13 @@ Built by `tools/phaseend_index.py history` from the PhaseEnds and rebuilt at eac
 
 - 1.1 | 2026-11-27 | Python core and the three current sources | Phase 1.1 closed.
 - 1.2 | 2026-11-27 | Real data: dates, venues, prices, one record per concert | Phase 1.2 closed.
+- 1.3 | 2026-11-27 | More sources, one at a time | Phase 1.3 closed.
 
 ## This generation's recaps (1, newest first)
+
+### 1.3: More sources, one at a time (2026-11-27)
+
+Phase 1.3 closed. Seven sources switchable in sources.toml (one registry, HEALTH/COUNTS/UNIQUE lines per source; an OFF source keeps its stored links): TuBoleta, Ticketmaster CO, La Tiquetera (Chia and other out-of-scope towns dropped by card tag, detail address and title list), Teatro Metropolitano (music/opera only), Plaza Mayor (JSON, 0 concerts today, kept on), El Corazon de Bogota (formerly Movistar Arena), Idartes (Musica filter). Comfama dropped (Radware captcha), Teatro Mayor dropped (CloudFront 403 from the PC): blocked sources are never fought. Real PC run: all 7 OK, 106 parsed, 103 stored, 4 merged across sites (Camila, La Ultima del Ano, New Order, LP), 66 tests pass. Fixed venue_status not set on detail read. By-eye spot-check: merged 0 was correct before new sources. Cookbook C0003 (per-host spacing hook), C0004 (selectolax lexbor import). GENERATION_PLAN reworded for PC scheduling (two stale lines remain: title 'en la nube' and 1.5 ordering line). Open: Filarmed n.deg 12 pair not merged (title normalisation for n./n.deg and trailing parenthesis, later phase); public vs private repo to decide at 1.5; Idartes has no venue so it never merges.
 
 ### 1.2: Real data: dates, venues, prices, one record per concert (2026-11-27)
 
