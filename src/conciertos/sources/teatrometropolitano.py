@@ -63,6 +63,7 @@ def parse(html: str, city: str) -> list[Event]:
                 city=city,
                 title=title,
                 venue=VENUE,
+                venue_status="ok",
                 date_raw=raw or "Consultar fecha",
                 url=url,
                 first_seen="",

@@ -117,7 +117,8 @@ def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: s
         except ValueError:
             fresh = False
         if fresh:
-            out.append(replace(e, **{k: getattr(prev, k) for k in _DETAIL}))
+            c = replace(e, **{k: getattr(prev, k) for k in _DETAIL})
+            out.append(replace(c, venue_status="ok" if c.venue else "not_on_page"))
             continue
         if fetched:
             sleep(2)
@@ -134,7 +135,7 @@ def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: s
             out.append(_keep(e, prev, "parse_failed"))
             continue
         venue = d.pop("venue") or e.venue
-        out.append(replace(e, venue=venue, detail_fetched=now_iso, **d))
+        out.append(replace(e, venue=venue, venue_status="ok" if venue else "not_on_page", detail_fetched=now_iso, **d))
     return out
 
 
