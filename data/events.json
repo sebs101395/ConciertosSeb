@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-27T12:24:31-05:00",
+  "updated": "2026-11-27T12:27:27-05:00",
   "events": [
     {
       "id": "474e2fcbe2fb0048",
@@ -253,6 +253,195 @@
       "detail_fetched": "2026-11-27T12:24:07-05:00",
       "links": [],
       "venue_status": "not_fetched"
+    },
+    {
+      "id": "770e49f7f7f47379",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "'Soberana: luchar, amar y rugir como mujer' en la localidad de Kennedy",
+      "venue": "Por definir",
+      "date_raw": "27 de Noviembre - 4:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/soberana-luchar-amar-y-rugir-como-mujer-en-la-localidad-de-kennedy",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-11-27",
+      "date_status": "ok",
+      "time": "16:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/D2E233D1-6CC2-4905-8FE5-53E8384BB643.jpg?itok=6mRId3yx",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "8e74b1d92c7d69a8",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Culturas en Común lleva la música coral navideña a la localidad de Rafael Uribe Uribe",
+      "venue": "Por definir",
+      "date_raw": "19 de Diciembre - 5:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-lleva-la-musica-coral-navidena-la-localidad-de-rafael-uribe",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-19",
+      "date_status": "ok",
+      "time": "17:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/Foto-6.png?itok=h6Yp620j",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "9df43781320d18dd",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Tortazo Navideño",
+      "venue": "Por definir",
+      "date_raw": "20 de Diciembre - 2:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/tortazo-navideno",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-20",
+      "date_status": "ok",
+      "time": "14:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/loshermanosaicardi-2.jpg?itok=NoQ71t25",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "a0101872cc4183f3",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Culturas en Común presenta al Coro Voces de Luz en su programación navideña en Kennedy",
+      "venue": "Por definir",
+      "date_raw": "10 de Diciembre - 3:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-presenta-al-coro-voces-de-luz-en-su-programacion-navidena-en",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-10",
+      "date_status": "ok",
+      "time": "15:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/5291d993-3856-4691-a5b0-a89c8393ab5a.JPG?itok=_dtvPayT",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "b546e3f8055a999c",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Electrovelitas 2026 llega a la Plaza de Lourdes",
+      "venue": "Por definir",
+      "date_raw": "7 de Diciembre - 5:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/concierto/electrovelitas-2026-llega-la-plaza-de-lourdes",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-07",
+      "date_status": "ok",
+      "time": "17:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/Gk-01--%281%29-%281%29_1.jpg?itok=EgRbPniS",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "b63a57dececaa55a",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Culturas en Común lleva la música coral navideña a Usaquén",
+      "venue": "Por definir",
+      "date_raw": "9 de Diciembre - 10:00 am",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-lleva-la-musica-coral-navidena-usaquen",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-09",
+      "date_status": "ok",
+      "time": "10:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/Foto1.png?itok=YG34jBYZ",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "cfaf941d5c1e1fc2",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Noches Pilona presenta a Cereza Sound",
+      "venue": "Por definir",
+      "date_raw": "5 de Diciembre - 7:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/concierto/noches-pilona-presenta-cereza-sound",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-05",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/cereza_0.jpg?itok=slE6QAHa",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "f6cb5df399565260",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Gaitán al aire Vol. 60 presenta Coroncoro Ensamble Vocal y Discos Guacharaca",
+      "venue": "Por definir",
+      "date_raw": "9 de Diciembre - 6:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/gaitan-al-aire-vol-60-presenta-coroncoro-ensamble-vocal-y-discos-guacharaca",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-09",
+      "date_status": "ok",
+      "time": "18:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/gaitan-al-aire-60.png?itok=ney_3YGI",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
+    },
+    {
+      "id": "fa5b018900a3b144",
+      "source": "idartes",
+      "city": "Bogotá",
+      "title": "Culturas en Común presenta al Coro Voces de Luz en su programación navideña en La Candelaria",
+      "venue": "Por definir",
+      "date_raw": "18 de Diciembre - 4:00 pm",
+      "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-presenta-al-coro-voces-de-luz-en-su-programacion-navidena-0",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "date": "2026-12-18",
+      "date_status": "ok",
+      "time": "16:00",
+      "price_min": 0,
+      "currency": "COP",
+      "image": "https://www.idartes.gov.co/sites/default/files/styles/440_x_330/public/imagenes-eventos/5291d993-3856-4691-a5b0-a89c8393ab5a.JPG?itok=_dtvPayT",
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_on_page"
     },
     {
       "id": "aac3433c5a09507e",
@@ -2423,6 +2612,26 @@
       "status": "active"
     },
     {
+      "id": "770e49f7f7f47379",
+      "title": "'Soberana: luchar, amar y rugir como mujer' en la localidad de Kennedy",
+      "city": "Bogotá",
+      "date": "2026-11-27",
+      "time": "16:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/soberana-luchar-amar-y-rugir-como-mujer-en-la-localidad-de-kennedy",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "770e49f7f7f47379"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "2069c4e2e28e32bd",
       "title": "CAMILA | ADIÓS... WORLD TOUR",
       "city": "Bogotá",
@@ -2717,6 +2926,26 @@
       "status": "active"
     },
     {
+      "id": "cfaf941d5c1e1fc2",
+      "title": "Noches Pilona presenta a Cereza Sound",
+      "city": "Bogotá",
+      "date": "2026-12-05",
+      "time": "19:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/concierto/noches-pilona-presenta-cereza-sound",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "cfaf941d5c1e1fc2"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "2da10a3fd7ede14e",
       "title": "CLÁSICOS NAVIDEÑOS",
       "city": "Bogotá",
@@ -2777,6 +3006,66 @@
       "status": "active"
     },
     {
+      "id": "b546e3f8055a999c",
+      "title": "Electrovelitas 2026 llega a la Plaza de Lourdes",
+      "city": "Bogotá",
+      "date": "2026-12-07",
+      "time": "17:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/concierto/electrovelitas-2026-llega-la-plaza-de-lourdes",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "b546e3f8055a999c"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "b63a57dececaa55a",
+      "title": "Culturas en Común lleva la música coral navideña a Usaquén",
+      "city": "Bogotá",
+      "date": "2026-12-09",
+      "time": "10:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-lleva-la-musica-coral-navidena-usaquen",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "b63a57dececaa55a"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "f6cb5df399565260",
+      "title": "Gaitán al aire Vol. 60 presenta Coroncoro Ensamble Vocal y Discos Guacharaca",
+      "city": "Bogotá",
+      "date": "2026-12-09",
+      "time": "18:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/gaitan-al-aire-vol-60-presenta-coroncoro-ensamble-vocal-y-discos-guacharaca",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "f6cb5df399565260"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "1640574caf2b5d3a",
       "title": "NEW ORDER",
       "city": "Bogotá",
@@ -2799,6 +3088,26 @@
           "price_min": null,
           "currency": null,
           "event_id": "89b657d252376e04"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "a0101872cc4183f3",
+      "title": "Culturas en Común presenta al Coro Voces de Luz en su programación navideña en Kennedy",
+      "city": "Bogotá",
+      "date": "2026-12-10",
+      "time": "15:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-presenta-al-coro-voces-de-luz-en-su-programacion-navidena-en",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "a0101872cc4183f3"
         }
       ],
       "status": "active"
@@ -2984,6 +3293,46 @@
       "status": "active"
     },
     {
+      "id": "fa5b018900a3b144",
+      "title": "Culturas en Común presenta al Coro Voces de Luz en su programación navideña en La Candelaria",
+      "city": "Bogotá",
+      "date": "2026-12-18",
+      "time": "16:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-presenta-al-coro-voces-de-luz-en-su-programacion-navidena-0",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "fa5b018900a3b144"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "8e74b1d92c7d69a8",
+      "title": "Culturas en Común lleva la música coral navideña a la localidad de Rafael Uribe Uribe",
+      "city": "Bogotá",
+      "date": "2026-12-19",
+      "time": "17:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-lleva-la-musica-coral-navidena-la-localidad-de-rafael-uribe",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "8e74b1d92c7d69a8"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "fb08ade773ee2c42",
       "title": "DESPECHO A 2 VOCES | JESSI URIBE & PAOLA JARA – SEGUNDA FECHA",
       "city": "Bogotá",
@@ -3019,6 +3368,26 @@
           "price_min": null,
           "currency": null,
           "event_id": "9cfd378cddd06ac5"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "9df43781320d18dd",
+      "title": "Tortazo Navideño",
+      "city": "Bogotá",
+      "date": "2026-12-20",
+      "time": "14:00",
+      "venue": "Por definir",
+      "first_seen": "2026-11-27T12:27:19-05:00",
+      "last_seen": "2026-11-27T12:27:27-05:00",
+      "links": [
+        {
+          "source": "idartes",
+          "url": "https://www.idartes.gov.co/es/agenda/presentacion/tortazo-navideno",
+          "price_min": 0,
+          "currency": "COP",
+          "event_id": "9df43781320d18dd"
         }
       ],
       "status": "active"
@@ -3977,6 +4346,12 @@
       "status": "OK",
       "count": 12,
       "error": ""
+    },
+    {
+      "source": "idartes",
+      "status": "OK",
+      "count": 9,
+      "error": "items 9 kept 9"
     },
     {
       "source": "latiquetera",

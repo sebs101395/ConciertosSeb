@@ -1,7 +1,7 @@
 import httpx
 
 from conciertos import cli
-from conciertos.sources import elcorazon, latiquetera, plazamayor, teatrometropolitano, ticketmaster, tuboleta
+from conciertos.sources import elcorazon, idartes, latiquetera, plazamayor, teatrometropolitano, ticketmaster, tuboleta
 
 
 def test_probe_ok_and_fail(monkeypatch, capsys):
@@ -24,10 +24,11 @@ def test_probe_ok_and_fail(monkeypatch, capsys):
     monkeypatch.setattr(teatrometropolitano, "parse", lambda html, city: [1])
     monkeypatch.setattr(plazamayor, "parse", lambda html, city: [1])
     monkeypatch.setattr(elcorazon, "parse", lambda html, city: [1])
+    monkeypatch.setattr(idartes, "parse", lambda html, city: [1])
 
     assert cli.main(["probe"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert len(lines) == 6
+    assert len(lines) == 7
     assert lines[0] == "PROBE tuboleta OK status=200 host=www.tuboleta.com count=2"
     for line in lines[1:]:
         assert " FAIL status=503 " in line and "count=0 error=HTTPStatusError" in line
