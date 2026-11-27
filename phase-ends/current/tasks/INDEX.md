@@ -6,3 +6,4 @@ T3 | done | record v2: new id scheme, richer fields, health after de-dup | - | t
 T4 | done | TuBoleta real dates, venue and price from event pages | - | tasks/T4.md | logs/T4.md | R1.1-003,R1.1-002
 T5 | done | Ticketmaster real venue and date from event pages | - | tasks/T5.md | logs/T5.md | R1.1-003,R0-002
 T6 | done | La Tiquetera real venue, date and price from event pages | - | tasks/T6.md | logs/T6.md | R1.1-003
+T7 | done | one record per concert across ticket sites | - | tasks/T7.md | logs/T7.md | R1.1-001,R1.1-002
