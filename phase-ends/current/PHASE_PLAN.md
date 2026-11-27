@@ -81,7 +81,7 @@ Approved: 2026-11-27   Planner: claude-sonnet-5-5/medium   Plan-hash: 569b65066b
   note: research R1.1-003 (403 to the research tool on homepage, robots and /programacion; tickets reportedly on TuBoleta, so UNIQUE may be near 0); C0002.
 - T12 | done | title: milestone run on the PC | done-when: on the PC, `.venv/Scripts/python.exe -m conciertos run --no-telegram` prints HEALTH for every source in `sources.toml` (OK or FAIL with reason, OFF for switched-off), COUNTS and a UNIQUE line per source; `conciertos titles` is shown to the developer for a second by-eye check of overlaps between new and old sources; no TuBoleta or La Tiquetera concert is still `not_fetched` for venue (or the summary says why); no Chía event is active; a source with UNIQUE 0 is named with a recommendation to keep or switch off; the GENERATION_PLAN 1.3 scope line lists the sources actually added; the developer confirms | deps: T5, T11 | review: yes
   note: research R1.1-002 (c, d). A real run, not a fixture run: this is what resolves the not_fetched carry-over.
-- T13 | next | title: phase cleanup | done-when: what the project still needs from .run/1.3/ is in its proper place in the repo | deps: T12 | coder: none
+- T13 | done | title: phase cleanup | done-when: what the project still needs from .run/1.3/ is in its proper place in the repo | deps: T12 | coder: none
 
 ## Risks
 - Venue sites change markup often and research saw rendered text only: each source task parses its own saved page; a source that breaks later shows FAIL and is switched off in `sources.toml`.
@@ -104,3 +104,4 @@ Approved: 2026-11-27   Planner: claude-sonnet-5-5/medium   Plan-hash: 569b65066b
 - 2026-11-27 router: T10 next -> done
 - 2026-11-27 router: T11 next -> done
 - 2026-11-27 router: T12 next -> done
+- 2026-11-27 router: T13 next -> done
