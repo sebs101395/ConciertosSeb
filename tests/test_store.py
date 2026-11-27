@@ -118,7 +118,7 @@ def test_new_link_to_known_concert_is_not_new_and_run_prints_counts(tmp_path, mo
     assert new == [] and len(data["events"]) == 2
     saved = json.loads((tmp_path / "events.json").read_text(encoding="utf-8"))["concerts"]
     assert len(saved) == 1 and len(saved[0]["links"]) == 2
-    assert capsys.readouterr().out.splitlines()[-1] == "COUNTS parsed 2 links 2 stored 1 merged 1"
+    assert capsys.readouterr().out.splitlines()[-1] == "COUNTS parsed 2 links 2 stored 1 merged 1 removed 0"
     a = link("tuboleta", "fito", "Fito Páez", "2026-12-10", "Teatro Metropolitano")
     b = link("latiquetera", "fito-p", "FITO PAEZ en Medellín", "2026-12-10", "La Tiquetera")
     _, new, _ = do_run(tmp_path, monkeypatch, (fake("tuboleta", [TB, a]), fake("latiquetera", [b])))
@@ -130,3 +130,23 @@ def test_duplicate_card_counted_once(tmp_path, monkeypatch):
     code, _, data = do_run(tmp_path, monkeypatch, (fake("a", [dup, dup]),))
     assert len(data["events"]) == 1 and data["health"][0]["count"] == 1
     assert json.loads((tmp_path / "events.json").read_text(encoding="utf-8"))["version"] == 2
+
+
+def test_missing_link_marked_removed_never_deleted_and_fail_source_removes_nothing(tmp_path, monkeypatch, capsys):
+    do_run(tmp_path, monkeypatch, (fake("a", [ev("1", "a"), ev("2", "a")]), fake("b", [ev("3", "b")])))
+    _, _, data = do_run(tmp_path, monkeypatch, (fake("a", [ev("1", "a")]), fake("b", RuntimeError("down"))))
+    status = {e.id: e.status for e in data["events"]}
+    assert status == {"1": "active", "2": "removed", "3": "active"}
+    assert capsys.readouterr().out.splitlines()[-1].endswith("removed 1")
+    _, new, data = do_run(tmp_path, monkeypatch, (fake("a", [ev("1", "a"), ev("2", "a")]), fake("b", [ev("3", "b")])))
+    assert new == [] and all(e.status == "active" for e in data["events"])
+
+
+def test_concert_status_removed_past_sold_out():
+    from dataclasses import replace
+    gone, soon = replace(TB, status="removed"), replace(TB, id="x", date="2027-01-10", status="sold_out")
+    old = replace(TB, id="y", title="Otro show", date="2026-11-01")
+    got = {c.id: c.status for c in store.concerts([gone, soon, old], today="2026-11-27")}
+    assert got == {TB.id: "removed", "x": "sold_out", "y": "past"}
+    # one live link of two keeps the concert alive
+    assert [c.status for c in store.concerts([gone, replace(TM, status="active")], today="2026-11-27")] == ["active"]

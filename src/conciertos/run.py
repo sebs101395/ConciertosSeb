@@ -61,6 +61,7 @@ def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, cli
         health = [h for h in prev.get("health", []) if h["source"] not in results] + health
     store.save(data, events, sorted(health, key=lambda h: h["source"]), now)
     parsed = sum(len(found) for found in results.values() if found)
-    stored = len(store.concerts(events))
-    print(f"COUNTS parsed {parsed} links {len(events)} stored {stored} merged {len(events) - stored}")
+    cs = store.concerts(events)
+    stored, removed = len(cs), sum(c.status == "removed" for c in cs)
+    print(f"COUNTS parsed {parsed} links {len(events)} stored {stored} merged {len(events) - stored} removed {removed}")
     return (0 if any(h["status"] == "OK" for h in health if h["source"] in results) else 1), new

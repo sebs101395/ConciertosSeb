@@ -96,3 +96,4 @@ class Concert:
     first_seen: str
     last_seen: str
     links: tuple[Link, ...]
+    status: str = "active"  # active | sold_out | past | removed (store.concerts)

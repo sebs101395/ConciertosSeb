@@ -83,6 +83,11 @@ def merge(
             by_id[e.id] = ev
             if not first_run:
                 new.append(ev)
+        # a link missing from an OK run is marked removed, never deleted (a FAIL source was skipped above)
+        seen = {e.id for e in found}
+        for eid, old in list(by_id.items()):
+            if old.source == source and eid not in seen and old.status != "removed":
+                by_id[eid] = replace(old, status="removed")
     events = sorted(by_id.values(), key=lambda e: (e.source, e.city, e.id))
     # "new" means a new concert: every link of it is new this run; one Event stands for it,
     # the first link with a known venue (else the first link)
@@ -95,10 +100,22 @@ def merge(
     return events, sorted(firsts, key=lambda e: (e.source, e.city, e.id))
 
 
-def concerts(events: list[Event]) -> list[Concert]:
+def concert_status(members: list[Event], date: str | None, today: str) -> str:
+    """removed: every link removed; past: date before today; sold_out: every live link sold out (only
+    La Tiquetera's "Agotado" sets a link sold_out, T2)."""
+    live = [m for m in members if m.status != "removed"]
+    if not live:
+        return "removed"
+    if date and date < today:
+        return "past"
+    return "sold_out" if all(m.status == "sold_out" for m in live) else "active"
+
+
+def concerts(events: list[Event], today: str | None = None) -> list[Concert]:
     """Group link records into concerts. Same concert: equal norm_title, norm_city and date (date known);
     inside such a group a link joins the first concert whose known venues share a word with its own,
     or any concert when either venue is unknown (venue_words empty). Undated links stay alone."""
+    today = today or now_iso()[:10]
     order = sorted(events, key=lambda e: (e.first_seen, e.source, e.id))
     groups: dict[tuple, list[tuple[set, list[Event]]]] = {}
     for e in order:
@@ -120,7 +137,8 @@ def concerts(events: list[Event]) -> list[Concert]:
                 id=members[0].id, title=members[0].title, city=members[0].city, date=members[0].date,
                 time=head.time or next((m.time for m in members if m.time), None), venue=head.venue,
                 first_seen=min(m.first_seen for m in members), last_seen=max(m.last_seen for m in members),
-                links=tuple(Link(m.source, m.url, m.price_min, m.currency, m.id) for m in members)))
+                links=tuple(Link(m.source, m.url, m.price_min, m.currency, m.id) for m in members),
+                status=concert_status(members, members[0].date, today)))
     return sorted(out, key=lambda c: (c.city, c.date or "", c.title, c.id))
 
 
