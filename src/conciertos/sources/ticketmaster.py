@@ -9,14 +9,13 @@ from conciertos.model import Event
 
 NAME = "ticketmaster"
 BASE = "https://www.ticketmaster.co/"
-UA = "conciertos-tracker/0.1"
 BOGOTA = re.compile(r"Bogot|Cota|Chía", re.I)
 MEDELLIN = re.compile(r"Medell|Envigado|Poblado", re.I)
 
 
 def fetch(client: httpx.Client) -> dict[str, str]:
     """One GET of the concerts page. Returns {"all": html}."""
-    r = client.get(BASE + "page/CONCIERTOS", headers={"User-Agent": UA}, timeout=20)
+    r = client.get(BASE + "page/CONCIERTOS")
     r.raise_for_status()
     return {"all": r.text}
 

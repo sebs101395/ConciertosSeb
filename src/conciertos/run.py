@@ -4,6 +4,7 @@ from pathlib import Path
 import httpx
 
 from conciertos import store
+from conciertos.http import make_client
 from conciertos.sources import latiquetera, ticketmaster, tuboleta
 
 SOURCES = (tuboleta, ticketmaster, latiquetera)
@@ -37,7 +38,7 @@ def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, cli
         return 2, []
     prev = store.load(data)
     own = client is None
-    client = client or httpx.Client(follow_redirects=True)
+    client = client or make_client()
     results, health = {}, []
     try:
         for mod in mods:

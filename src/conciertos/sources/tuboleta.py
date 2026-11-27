@@ -1,7 +1,6 @@
 """TuBoleta source: one search page per city (category 26838, conciertos)."""
 import hashlib
 import re
-import time
 
 import httpx
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
@@ -11,20 +10,14 @@ from conciertos.model import Event
 NAME = "tuboleta"
 CITIES = {"Medellín": 12030, "Bogotá": 12012}
 BASE = "https://www.tuboleta.com"
-UA = "conciertos-tracker/0.1"
 
 
 def fetch(client: httpx.Client) -> dict[str, str]:
-    """GET each city's search page, 2 s apart. Returns {city: html}."""
+    """GET each city's search page, Returns {city: html}."""
     out = {}
-    for i, (city, cid) in enumerate(CITIES.items()):
-        if i:
-            time.sleep(2)
+    for city, cid in CITIES.items():
         r = client.get(
-            f"{BASE}/es/resultados-de-busqueda?ciudades={cid}&categorias=26838",
-            headers={"User-Agent": UA},
-            timeout=20,
-        )
+            f"{BASE}/es/resultados-de-busqueda?ciudades={cid}&categorias=26838")
         r.raise_for_status()
         out[city] = r.text
     return out

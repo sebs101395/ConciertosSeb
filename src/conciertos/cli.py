@@ -3,6 +3,8 @@ import argparse
 
 import httpx
 
+from conciertos import http
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="conciertos", description="Rastreador de conciertos")
@@ -16,7 +18,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def make_client(hook) -> httpx.Client:
-    return httpx.Client(follow_redirects=True, event_hooks={"response": [hook]})
+    return http.make_client(response_hooks=[hook])
 
 
 def _probe_one(mod) -> str:

@@ -18,7 +18,6 @@ def test_probe_ok_and_fail(monkeypatch, capsys):
         )
 
     monkeypatch.setattr(cli, "make_client", make_client)
-    monkeypatch.setattr(tuboleta.time, "sleep", lambda s: None)
     monkeypatch.setattr(tuboleta, "parse", lambda html, city: [1])
     monkeypatch.setattr(ticketmaster, "parse", lambda html, city: [1])
     monkeypatch.setattr(latiquetera, "parse", lambda html, city: [1])

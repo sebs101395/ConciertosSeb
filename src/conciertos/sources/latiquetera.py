@@ -10,7 +10,6 @@ from conciertos.model import Event
 
 NAME = "latiquetera"
 BASE = "https://latiquetera.com"
-UA = "conciertos-tracker/0.1"
 CITIES = {"Medellín": "medellin", "Bogotá": "bogota"}
 
 
@@ -18,7 +17,7 @@ def fetch(client: httpx.Client) -> dict[str, str]:
     """One GET per city. Returns {city: html}."""
     out = {}
     for city, slug in CITIES.items():
-        r = client.get(f"{BASE}/events/search", params={"city": slug, "category": 1}, headers={"User-Agent": UA}, timeout=20)
+        r = client.get(f"{BASE}/events/search", params={"city": slug, "category": 1})
         r.raise_for_status()
         out[city] = r.text
     return out
