@@ -75,6 +75,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
 - `docs/ops/INDEX.md` — setup, env, pins, per-topic ops notes
+- `docs/ops/decisions.md` — standing decisions (La Tiquetera kept, scheduling on the PC, who pushes)
 - `cookbook/INDEX.md` — techniques, grep by tag
 - `rules/INDEX.md` — full rule texts
 - `phase-ends/TASK_INDEX.md`, `phase-ends/RESEARCH_INDEX.md` — what was done and what was learned
@@ -83,7 +84,3 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Living docs <!-- roles: claude expert planner curator -->
 - (none yet: `doc`: what it answers; when to update it)
-
-## Standing decisions <!-- roles: claude expert planner review auditor curator -->
-- La Tiquetera stays a source: 2026-11-27 its search URLs returned 200, no redirect to Ticketmaster (T4); recheck if it starts redirecting.
-- Cloud probe: local 2026-11-27 all three OK (tuboleta 46, ticketmaster 48, latiquetera 10); cloud run pending the developer (`docs/ops/cloud-probe.md`, T5).
