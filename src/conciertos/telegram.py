@@ -12,6 +12,8 @@ from pathlib import Path
 
 import httpx
 
+from conciertos.model import Event
+
 CONFIG = Path("Conciertos/config.json")
 API = "https://api.telegram.org/bot{token}/sendMessage"
 MAX_CHARS = 4000  # Telegram limit is 4096
@@ -40,20 +42,48 @@ def redact(text: str, token: str) -> str:
     return text.replace(token, "<token>") if token else text
 
 
-def format_event(e) -> str:
+REASONS = {  # date_status -> why the date is missing
+    "not_on_page": "fecha no publicada", "blocked": "página bloqueada", "parse_failed": "fecha ilegible",
+    "not_fetched": "fecha sin revisar",
+}
+DATA = Path("data/events.json")
+
+
+def price_text(price_min, currency) -> str:
+    if price_min is None:
+        return "precio no publicado"
+    return f"desde ${price_min:,}".replace(",", ".") + f" {currency or 'COP'}"
+
+
+def date_text(e) -> str:
+    if e.date:
+        return e.date + (f" {e.time}" if e.time else "")
+    return f"{e.date_raw} ({REASONS.get(e.date_status, e.date_status)})"
+
+
+def format_event(e, concert=None) -> str:
+    """Title, city · venue, real date (or its reason), then every link of the concert with its price."""
     esc = html.escape
-    return (
-        f"<b>{esc(e.title)}</b>\n{esc(e.city)} · {esc(e.venue)}\n{esc(e.date_raw)} · {esc(e.source)}\n"
-        f'<a href="{esc(e.url, quote=True)}">Ver evento</a>'
+    links = concert.links if concert else [e]
+    venue = concert.venue if concert else e.venue
+    rows = "\n".join(
+        f'<a href="{esc(link.url, quote=True)}">{esc(link.source)}</a> · {esc(price_text(link.price_min, link.currency))}'
+        for link in links
     )
+    return f"<b>{esc(e.title)}</b>\n{esc(e.city)} · {esc(venue)}\n{esc(date_text(e))}\n{rows}"
 
 
-def build_messages(events) -> list[str]:
-    """Batch the new events into as few messages as fit under MAX_CHARS."""
+def concerts_by_link(concerts) -> dict:
+    return {link.event_id: c for c in concerts for link in c.links}
+
+
+def build_messages(events, concerts=()) -> list[str]:
+    """Batch the new events (one stand-in per new concert) into as few messages as fit under MAX_CHARS."""
+    by_link = concerts_by_link(concerts)
     header = f"Nuevos conciertos ({len(events)})"
     messages, cur = [], header
     for e in events:
-        block = format_event(e)
+        block = format_event(e, by_link.get(e.id))
         if len(cur) + 2 + len(block) > MAX_CHARS:
             messages.append(cur)
             cur = block
@@ -87,15 +117,22 @@ def send(texts: list[str], token: str, chat: str, client: httpx.Client, sleep=ti
     return sent
 
 
-def notify(new_events, client: httpx.Client | None = None, config: Path = CONFIG, sleep=time.sleep) -> int:
+def notify(new_events, client: httpx.Client | None = None, config: Path = CONFIG, sleep=time.sleep,
+           concerts=None) -> int:
+    """`concerts` defaults to the concerts of the saved data (written by the run just before)."""
     if not new_events:
         return 0
     creds = load_credentials(config)
     if creds is None:
         print("TELEGRAM skipped: no credentials")
         return 0
+    if concerts is None:
+        from conciertos import store
+
+        saved = store.load(DATA)
+        concerts = store.concerts(saved["events"]) if saved else []
     with client or httpx.Client() as c:
-        return send(build_messages(new_events), *creds, c, sleep=sleep)
+        return send(build_messages(new_events, concerts), *creds, c, sleep=sleep)
 
 
 def test_message(client: httpx.Client | None = None, config: Path = CONFIG) -> int:
@@ -104,4 +141,12 @@ def test_message(client: httpx.Client | None = None, config: Path = CONFIG) -> i
         print("TELEGRAM skipped: no credentials (set TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID or Conciertos/config.json)")
         return 1
     with client or httpx.Client() as c:
-        return 0 if send(["Prueba de conciertos-tracker: Telegram funciona."], *creds, c) == 1 else 1
+        return 0 if send([SAMPLE_HEADER + "\n\n" + format_event(SAMPLE)], *creds, c) == 1 else 1
+
+
+SAMPLE_HEADER = "Prueba de conciertos-tracker: Telegram funciona. Así se verá una alerta:"
+SAMPLE = Event(
+    id="sample", source="tuboleta", city="Medellín", title="Concierto de ejemplo", venue="Teatro Metropolitano",
+    date_raw="1 dic", url="https://tuboleta.com", first_seen="", last_seen="", date="2026-12-01", time="20:00",
+    price_min=120000, currency="COP", date_status="ok",
+)
