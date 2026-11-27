@@ -10,7 +10,7 @@ from dataclasses import asdict, fields, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from conciertos.model import Event, make_id
+from conciertos.model import Concert, Event, Link, make_id, norm_city, norm_title, venue_words
 
 BOGOTA = timezone(timedelta(hours=-5), "America/Bogota")  # no DST in Colombia
 VERSION = 2
@@ -84,13 +84,51 @@ def merge(
             if not first_run:
                 new.append(ev)
     events = sorted(by_id.values(), key=lambda e: (e.source, e.city, e.id))
-    return events, sorted(new, key=lambda e: (e.source, e.city, e.id))
+    # "new" means a new concert: every link of it is new this run; one Event stands for it,
+    # the first link with a known venue (else the first link)
+    new_ids = {e.id for e in new}
+    firsts = []
+    for c in concerts(events):
+        if all(link.event_id in new_ids for link in c.links):
+            evs = [by_id[link.event_id] for link in c.links]
+            firsts.append(next((e for e in evs if venue_words(e.venue, e.city)), evs[0]))
+    return events, sorted(firsts, key=lambda e: (e.source, e.city, e.id))
+
+
+def concerts(events: list[Event]) -> list[Concert]:
+    """Group link records into concerts. Same concert: equal norm_title, norm_city and date (date known);
+    inside such a group a link joins the first concert whose known venues share a word with its own,
+    or any concert when either venue is unknown (venue_words empty). Undated links stay alone."""
+    order = sorted(events, key=lambda e: (e.first_seen, e.source, e.id))
+    groups: dict[tuple, list[tuple[set, list[Event]]]] = {}
+    for e in order:
+        key = (norm_title(e.title, e.city), norm_city(e.city), e.date) if e.date else ("", "", e.id)
+        words = venue_words(e.venue, e.city)
+        clusters = groups.setdefault(key, [])
+        for known, members in clusters:
+            if not words or not known or words & known:
+                members.append(e)
+                known |= words
+                break
+        else:
+            clusters.append((set(words), [e]))
+    out = []
+    for clusters in groups.values():
+        for _, members in clusters:
+            head = next((m for m in members if venue_words(m.venue, m.city)), members[0])
+            out.append(Concert(
+                id=members[0].id, title=members[0].title, city=members[0].city, date=members[0].date,
+                time=head.time or next((m.time for m in members if m.time), None), venue=head.venue,
+                first_seen=min(m.first_seen for m in members), last_seen=max(m.last_seen for m in members),
+                links=tuple(Link(m.source, m.url, m.price_min, m.currency, m.id) for m in members)))
+    return sorted(out, key=lambda c: (c.city, c.date or "", c.title, c.id))
 
 
 def save(path: Path, events: list[Event], health: list[dict], now: str) -> None:
-    """Write atomically: temp file beside the target, then os.replace."""
+    """Write atomically: temp file beside the target, then os.replace. `concerts` is derived from `events`."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": VERSION, "updated": now, "events": [asdict(e) for e in events], "health": health}
+    data = {"version": VERSION, "updated": now, "events": [asdict(e) for e in events],
+            "concerts": [asdict(c) for c in concerts(events)], "health": health}
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, path)

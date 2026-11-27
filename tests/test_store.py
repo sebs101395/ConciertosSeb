@@ -84,6 +84,47 @@ def test_v1_migration_rebuilds_ids_keeps_earliest_first_seen(tmp_path):
     assert evs[0].date_status == "not_fetched"
 
 
+def link(source, slug, title, date, venue, price=None, city="Medellín"):
+    url = f"https://{source}.co/e/{slug}"
+    return Event(id=make_id(source, url, title), source=source, city=city, title=title, venue=venue,
+                 date_raw="d", url=url, first_seen="", last_seen="", date=date, price_min=price, currency="COP")
+
+
+TB = link("tuboleta", "karol", "KAROL G – Tropicoqueta Tour 2026", "2026-12-05", "Estadio Atanasio Girardot", 250000)
+TM = link("ticketmaster", "karol-g-med", "Karol G Tropicoqueta - Medellín", "2026-12-05",
+          "Ver en boletería (5 Dic)", 260000)
+
+
+def test_same_concert_on_two_sources_is_one_record_with_both_links():
+    cs = store.concerts([TB, TM])
+    assert len(cs) == 1 and cs[0].venue == "Estadio Atanasio Girardot" and cs[0].date == "2026-12-05"
+    assert {(l.source, l.url, l.price_min) for l in cs[0].links} == {
+        ("tuboleta", TB.url, 250000), ("ticketmaster", TM.url, 260000)}
+
+
+def test_tour_dates_and_distinct_venues_stay_apart():
+    day2 = link("ticketmaster", "karol-g-med-2", TM.title, "2026-12-06", TM.venue)
+    other = link("latiquetera", "karol-x", TB.title, "2026-12-05", "Teatro Metropolitano")
+    undated = link("latiquetera", "karol-y", TB.title, None, TB.venue)
+    bogota = link("tuboleta", "karol-bog", TB.title, "2026-12-05", TB.venue, city="Bogotá")
+    cs = store.concerts([TB, TM, day2, other, undated, bogota])
+    assert len(cs) == 5
+    assert sorted(len(c.links) for c in cs) == [1, 1, 1, 1, 2]
+
+
+def test_new_link_to_known_concert_is_not_new_and_run_prints_counts(tmp_path, monkeypatch, capsys):
+    do_run(tmp_path, monkeypatch, (fake("tuboleta", [TB]),))
+    _, new, data = do_run(tmp_path, monkeypatch, (fake("tuboleta", [TB]), fake("ticketmaster", [TM])))
+    assert new == [] and len(data["events"]) == 2
+    saved = json.loads((tmp_path / "events.json").read_text(encoding="utf-8"))["concerts"]
+    assert len(saved) == 1 and len(saved[0]["links"]) == 2
+    assert capsys.readouterr().out.splitlines()[-1] == "COUNTS parsed 2 links 2 stored 1 merged 1"
+    a = link("tuboleta", "fito", "Fito Páez", "2026-12-10", "Teatro Metropolitano")
+    b = link("latiquetera", "fito-p", "FITO PAEZ en Medellín", "2026-12-10", "La Tiquetera")
+    _, new, _ = do_run(tmp_path, monkeypatch, (fake("tuboleta", [TB, a]), fake("latiquetera", [b])))
+    assert [e.title for e in new] == ["Fito Páez"]
+
+
 def test_duplicate_card_counted_once(tmp_path, monkeypatch):
     dup = ev(make_id("a", "https://x/e/1", "T1"), "a", "https://x/e/1")
     code, _, data = do_run(tmp_path, monkeypatch, (fake("a", [dup, dup]),))
