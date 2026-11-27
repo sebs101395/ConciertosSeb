@@ -69,7 +69,7 @@ New (this phase defines them; the expert of T1 may adjust names, then they bind 
   No research needed beyond R0-001. Run the prototype with Telegram effectively off: copy nothing, but check `telegram.enabled` with a Python script that prints only that boolean; if it is true, skip the prototype run and compare with the committed `Conciertos/conciertos_detectados.json` counts instead (say so). A difference the new code causes is fixed here or returned as `blocked` with evidence.
 - T9 | done | title: fill the HOW_WE_WORK card | done-when: `PY tools/card.py slice expert` shows no `TODO` in Build / run / test, Paths, Conventions or Environment pins, and each command written there was run once in this task | files: HOW_WE_WORK.md, docs/ops/INDEX.md | deps: T6, T7, T8
   No research needed. Build: create `.venv` and `pip install -r requirements.txt`; Run: `.venv/Scripts/python.exe -m conciertos run [--no-telegram]`; Test: `.venv/Scripts/python.exe -m pytest -q`, green = all pass, no network. Paths: data `data/events.json`; generated `data/events.json`; hand-edited `conciertos/`, `tests/`, `.github/workflows/`; oracles: `tests/fixtures/` saved pages and the prototype `Conciertos/`; secrets: `Conciertos/config.json` (gitignored, never read whole). Pins from `requirements.txt`. Remove the TODO rows in Tools and Skills or fill them; record the La Tiquetera decision from T4 and the probe result from T5 under Standing decisions.
-- T10 | next | title: phase cleanup | done-when: what the project still needs from .run/1.1/ is in its proper place in the repo | deps: T1, T2, T3, T4, T5, T6, T7, T8, T9
+- T10 | done | title: phase cleanup | done-when: what the project still needs from .run/1.1/ is in its proper place in the repo | deps: T1, T2, T3, T4, T5, T6, T7, T8, T9
 
 ## Risks
 - `selectolax` may have no wheel for Python 3.15 on Windows; T1 stops with a `question` (fallbacks named there). The runner's 3.12 is unaffected.
@@ -88,3 +88,4 @@ New (this phase defines them; the expert of T1 may adjust names, then they bind 
 - 2026-11-27 router: T7 next -> done
 - 2026-11-27 router: T8 next -> done
 - 2026-11-27 router: T9 next -> done
+- 2026-11-27 router: T10 next -> done
