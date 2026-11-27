@@ -13,3 +13,4 @@ T10 | done | Comfama agenda source (Medellín), if its check passes | - | tasks/
 T11 | done | Teatro Mayor source (Bogotá), if the PC can read it | - | tasks/T11.md | logs/T11.md | R1.1-003
 T12 | review | milestone run on the PC | - | tasks/T12.md | logs/T12.md | -
 T13 | done | phase cleanup | - | tasks/T13.md | logs/T13.md | -
+T14 | done | Drop La Tiquetera events whose title names a town outside Medellín/Bogotá | - | tasks/T14.md | logs/T14.md | -
