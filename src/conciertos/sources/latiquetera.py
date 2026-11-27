@@ -1,4 +1,9 @@
 """La Tiquetera source: one search page per city (category 1 = concerts); the page's city is the event's city."""
+import json
+import re
+import time
+from dataclasses import replace
+from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
 import httpx
@@ -9,6 +14,7 @@ from conciertos.model import Event, make_id
 NAME = "latiquetera"
 BASE = "https://latiquetera.com"
 CITIES = {"Medellín": "medellin", "Bogotá": "bogota"}
+REFETCH = timedelta(days=7)
 
 
 def fetch(client: httpx.Client) -> dict[str, str]:
@@ -46,3 +52,103 @@ def parse(html: str, city: str) -> list[Event]:
             )
         )
     return events
+
+
+def _jsonld_event(page: HTMLParser) -> dict | None:
+    """First JSON-LD object of @type Event, else None."""
+    for n in page.css('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(n.text())
+        except ValueError:
+            continue
+        for o in data if isinstance(data, list) else [data]:
+            if isinstance(o, dict) and o.get("@type") == "Event":
+                return o
+    return None
+
+
+def parse_detail(html: str) -> dict:
+    """Pure: detail html -> date (ISO|None), time, venue, price_min, currency, image, date_status, status.
+    Date and time are the JSON-LD startDate as written (local, -05:00 offset ignored). The city is never read."""
+    page = HTMLParser(html)
+    out = {"date": None, "time": None, "venue": None, "price_min": None, "currency": "COP",
+           "image": None, "date_status": "parse_failed", "status": "active"}
+    ev = _jsonld_event(page)
+    if ev is not None:
+        m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})", str(ev.get("startDate", "")))
+        if m:
+            out["date"], out["time"], out["date_status"] = m.group(1), m.group(2), "ok"
+        loc = ev.get("location")
+        out["venue"] = (loc.get("name") or None) if isinstance(loc, dict) else None
+        img = ev.get("image")
+        out["image"] = (img[0] if isinstance(img, list) and img else img) or None
+    prices = [int(x.replace(".", "")) for td in page.css("td")
+              for x in re.findall(r"=\s*COP\s*\$\s*([\d.]+)", td.text())]
+    if not prices:
+        c = page.css_first("p.event-cheapest-ticket")
+        prices = [int(x.replace(".", "")) for x in re.findall(r"\$\s*([\d.]+)", c.text())] if c else []
+    out["price_min"] = min(prices) if prices else None
+    blocks = page.css("div.event-start-purchase")
+    if blocks and all(b.css_first("a.event-date-sold-out") is not None for b in blocks):
+        out["status"] = "sold_out"
+    return out
+
+
+def organizer_link(html: str) -> str | None:
+    """Organizer page (no JSON-LD Event): href of its first event card, else None."""
+    page = HTMLParser(html)
+    if _jsonld_event(page) is not None:
+        return None
+    a = page.css_first('a.cover[href*="/events/view/"]')
+    return urljoin(BASE + "/", a.attributes["href"].strip()) if a is not None else None
+
+
+_DETAIL = ("date", "date_status", "time", "price_min", "currency", "image", "detail_fetched", "venue", "status")
+
+
+def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: str,
+           sleep=time.sleep) -> list[Event]:
+    """Add detail fields. GET a detail page only when prev is missing, never fetched or >7 days old;
+    otherwise copy the cached fields. An organizer page costs one extra GET (its first event).
+    Errors become date_status, never raise."""
+    now, out, fetched = datetime.fromisoformat(now_iso), [], False
+    for e in events:
+        prev = previous.get(e.id)
+        try:
+            fresh = prev is not None and prev.detail_fetched and \
+                now - datetime.fromisoformat(prev.detail_fetched) <= REFETCH
+        except ValueError:
+            fresh = False
+        if fresh:
+            out.append(replace(e, **{k: getattr(prev, k) for k in _DETAIL}))
+            continue
+        if fetched:
+            sleep(2)
+        fetched = True
+        try:
+            r = client.get(e.url)
+            r.raise_for_status()
+            text, link = r.text, organizer_link(r.text)
+            if link:
+                sleep(2)
+                r = client.get(link)
+                r.raise_for_status()
+                text = r.text
+        except Exception:
+            out.append(_keep(e, prev, "blocked"))
+            continue
+        try:
+            d = parse_detail(text)
+        except Exception:
+            out.append(_keep(e, prev, "parse_failed"))
+            continue
+        venue = d.pop("venue") or e.venue
+        out.append(replace(e, venue=venue, detail_fetched=now_iso, **d))
+    return out
+
+
+def _keep(e: Event, prev, status: str) -> Event:
+    """Fetch failed: keep the last good detail if any, else mark the status; detail_fetched stays unset."""
+    if prev is not None and prev.date:
+        return replace(e, **{k: getattr(prev, k) for k in _DETAIL})
+    return replace(e, date_status=status)

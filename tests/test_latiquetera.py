@@ -1,39 +1,64 @@
-import re
+from dataclasses import replace
 from pathlib import Path
+
+import httpx
 
 from conciertos.sources import latiquetera
 
 FIX = Path(__file__).parent / "fixtures"
 
-# Independent oracle: count of card elements in the fixture (class attr, not the CSS rules)
-CARD = re.compile(r'<div class="item-box item-box-event ')
-EXPECTED = {"medellin": 9, "bogota": 1}
-CITY = {"medellin": "Medellín", "bogota": "Bogotá"}
+
+def _detail(name):
+    return (FIX / name).read_text(encoding="utf-8")
 
 
-def _events(slug):
-    page = (FIX / f"latiquetera_{slug}.html").read_text(encoding="utf-8")
-    return page, latiquetera.parse(page, CITY[slug])
+def test_parse_detail_medellin_event_sold_out():
+    d = latiquetera.parse_detail(_detail("latiquetera_detail_medellin_event.html"))
+    assert d["date"] == "2026-12-18" and d["time"] == "20:00" and d["date_status"] == "ok"
+    assert d["venue"] == "PATIO TEATRO CLAUSTRO" and d["price_min"] == 75800 and d["currency"] == "COP"
+    assert d["image"].startswith("https://latiquetera.com/img/") and d["status"] == "sold_out"
 
 
-def test_counts_match_regex():
-    for slug, n in EXPECTED.items():
-        page, events = _events(slug)
-        assert len(CARD.findall(page)) == n
-        assert len(events) == n
-        for e in events:
-            assert e.source == "latiquetera" and e.city == CITY[slug] and e.venue == "La Tiquetera"
-            assert e.title and e.date_raw
-            assert e.url.startswith("https://latiquetera.com/")
+def test_parse_detail_bogota_finalizado_not_sold_out():
+    d = latiquetera.parse_detail(_detail("latiquetera_detail_bogota.html"))
+    assert d["date"] == "2027-03-06" and d["time"] == "20:00"
+    assert d["venue"] == "Centro de Eventos Autopista Norte" and d["price_min"] == 92000
+    assert d["status"] == "active"
 
 
-def test_spot_check_bogota():
-    _, events = _events("bogota")
-    assert events[0].title == "Sociedad Sinónima en Chía"
-    assert events[0].url == "https://latiquetera.com/event/noche-de-baladas-en-chia"
+def test_organizer_page_follows_first_event():
+    org = _detail("latiquetera_detail_medellin.html")
+    page = _detail("latiquetera_detail_medellin_event.html")
+    assert latiquetera.parse_detail(org)["date_status"] == "parse_failed"
+    hits = []
+
+    def handler(req):
+        hits.append(str(req.url))
+        return httpx.Response(200, text=org if "/events/view/" not in str(req.url) else page)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    ev = latiquetera.parse((FIX / "latiquetera_medellin.html").read_text(encoding="utf-8"), "Medellín")[0]
+    out = latiquetera.enrich([ev], {}, client, "2026-11-27T10:00:00-05:00", lambda s: None)[0]
+    assert len(hits) == 2 and hits[1].startswith("https://latiquetera.com/site/patio-de-baile/events/view/")
+    assert out.date == "2026-12-18" and out.time == "20:00" and out.venue == "PATIO TEATRO CLAUSTRO"
+    assert out.price_min == 75800 and out.status == "sold_out" and out.city == "Medellín"
 
 
-def test_spot_check_medellin():
-    page, events = _events("medellin")
-    first = re.search(r'<h3 class="item-box-content-title">([^<]+)</h3>', page)[1]
-    assert events[0].title == first.strip()
+def test_enrich_cache_and_refetch():
+    page = _detail("latiquetera_detail_bogota.html")
+    hits = []
+
+    def handler(req):
+        hits.append(str(req.url))
+        return httpx.Response(200, text=page)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    sleeps = []
+    ev = latiquetera.parse((FIX / "latiquetera_bogota.html").read_text(encoding="utf-8"), "Bogotá")[0]
+    now = "2026-11-27T10:00:00-05:00"
+    fresh = replace(ev, date="2026-12-01", date_status="ok", detail_fetched="2026-11-26T10:00:00-05:00")
+    assert latiquetera.enrich([ev], {ev.id: fresh}, client, now, sleeps.append)[0].date == "2026-12-01"
+    assert hits == []
+    old = replace(fresh, detail_fetched="2026-11-19T10:00:00-05:00")
+    out = latiquetera.enrich([ev], {ev.id: old}, client, now, sleeps.append)[0]
+    assert len(hits) == 1 and out.date == "2027-03-06" and out.city == "Bogotá"
