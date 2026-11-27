@@ -57,11 +57,14 @@ def scrape(mod, client: httpx.Client, previous: dict | None = None, now: str | N
         error = " ".join(f"{type(exc).__name__}: {exc}".split())[:120]
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": error}
     found = list({e.id: e for e in reversed(found)}.values())[::-1]  # de-dup by id, first wins
-    if not found:
+    items = sum(map(mod.count_items, pages.values())) if hasattr(mod, "count_items") else None
+    if not found and not items:
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": "0 results"}
+    if not found:  # listing returned items, none passed the music filter: healthy, nothing to enrich
+        return [], {"source": mod.NAME, "status": "OK", "count": 0, "error": f"items {items} kept 0"}
     if hasattr(mod, "enrich"):
         found = mod.enrich(found, previous or {}, client, now or store.now_iso())
-    note = f"items {sum(map(mod.count_items, pages.values()))} kept {len(found)}" if hasattr(mod, "count_items") else ""
+    note = f"items {items} kept {len(found)}" if items is not None else ""
     return found, {"source": mod.NAME, "status": "OK", "count": len(found), "error": note}
 
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-27T11:32:03-05:00",
+  "updated": "2026-11-27T12:20:29-05:00",
   "events": [
     {
       "id": "aac3433c5a09507e",
@@ -209,6 +209,132 @@
       "image": "https://latiquetera.com/img/attach/Event/5925/AttachedPicture/76920/square_normal.df9ff15890b3829694d4a14f405cce78.png",
       "status": "active",
       "detail_fetched": "2026-11-27T11:31:37-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "0bae44396dffada2",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "El Mesías",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "jue. 10 dic. 2026 - 19:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/el-mesias/383",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2026-12-10",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "3df0968a3744d64a",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "La Navidad por el Mundo, el Musical",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "sáb. 19 dic. 2026 - 18:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/la-navidad-por-el-mundo-el-musical/387",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2026-12-19",
+      "date_status": "ok",
+      "time": "18:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "952743d1ba55ad93",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "LP | ALL IS NOT LOST 2027",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "dom. 07 mar. 2027 - 19:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/lp-all-is-not-lost-2027/389",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2027-03-07",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "b55e3fc6a6368e0c",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "Santiago Cruz",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "vie. 11 dic. 2026 - sáb. 12 dic. 2026 - 20:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/santiago-cruz/376",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2026-12-11",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "f80142ced077f44f",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "Concierto n.° 12 de Temporada \"Identidad\" (Filarmed)",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "sáb. 28 nov. 2026 - 18:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/concierto-n-12-de-temporada-identidad-filarmed/372",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2026-11-28",
+      "date_status": "ok",
+      "time": "18:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "fe67a8c0ad261ef5",
+      "source": "teatrometropolitano",
+      "city": "Medellín",
+      "title": "Un país de estrellas: Colombia brilla en Navidad",
+      "venue": "Teatro Metropolitano de Medellín",
+      "date_raw": "dom. 29 nov. 2026 - 17:00",
+      "url": "https://teatrometropolitano.com/programacion/eventos/un-pais-de-estrellas-colombia-brilla-en-navidad/382",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "date": "2026-11-29",
+      "date_status": "ok",
+      "time": "17:00",
+      "price_min": null,
+      "currency": null,
+      "image": null,
+      "status": "active",
+      "detail_fetched": null,
       "links": [],
       "venue_status": "not_fetched"
     },
@@ -2965,6 +3091,26 @@
       "status": "active"
     },
     {
+      "id": "f80142ced077f44f",
+      "title": "Concierto n.° 12 de Temporada \"Identidad\" (Filarmed)",
+      "city": "Medellín",
+      "date": "2026-11-28",
+      "time": "18:00",
+      "venue": "Teatro Metropolitano de Medellín",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "links": [
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/concierto-n-12-de-temporada-identidad-filarmed/372",
+          "price_min": null,
+          "currency": null,
+          "event_id": "f80142ced077f44f"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "6a11805911d10e60",
       "title": "Concierto n° 12 de Temporada \"Identidad\"",
       "city": "Medellín",
@@ -3045,6 +3191,26 @@
       "status": "active"
     },
     {
+      "id": "fe67a8c0ad261ef5",
+      "title": "Un país de estrellas: Colombia brilla en Navidad",
+      "city": "Medellín",
+      "date": "2026-11-29",
+      "time": "17:00",
+      "venue": "Teatro Metropolitano de Medellín",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "links": [
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/un-pais-de-estrellas-colombia-brilla-en-navidad/382",
+          "price_min": null,
+          "currency": null,
+          "event_id": "fe67a8c0ad261ef5"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "9b50f150d0223065",
       "title": "BALLET CASCANUECES",
       "city": "Medellín",
@@ -3065,6 +3231,26 @@
       "status": "active"
     },
     {
+      "id": "0bae44396dffada2",
+      "title": "El Mesías",
+      "city": "Medellín",
+      "date": "2026-12-10",
+      "time": "19:00",
+      "venue": "Teatro Metropolitano de Medellín",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "links": [
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/el-mesias/383",
+          "price_min": null,
+          "currency": null,
+          "event_id": "0bae44396dffada2"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "06a31323636548da",
       "title": "Patio de Baile: La Milonga - Diciembre",
       "city": "Medellín",
@@ -3080,6 +3266,26 @@
           "price_min": 75800,
           "currency": "COP",
           "event_id": "06a31323636548da"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "b55e3fc6a6368e0c",
+      "title": "Santiago Cruz",
+      "city": "Medellín",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "venue": "Teatro Metropolitano de Medellín",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "links": [
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/santiago-cruz/376",
+          "price_min": null,
+          "currency": null,
+          "event_id": "b55e3fc6a6368e0c"
         }
       ],
       "status": "active"
@@ -3185,6 +3391,26 @@
       "status": "active"
     },
     {
+      "id": "3df0968a3744d64a",
+      "title": "La Navidad por el Mundo, el Musical",
+      "city": "Medellín",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "venue": "Teatro Metropolitano de Medellín",
+      "first_seen": "2026-11-27T12:17:41-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
+      "links": [
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/la-navidad-por-el-mundo-el-musical/387",
+          "price_min": null,
+          "currency": null,
+          "event_id": "3df0968a3744d64a"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "da743456d0deba87",
       "title": "KATSEYE - THE TRIBUTE EXPERIENCE LATAM TOUR - MEDELLÍN",
       "city": "Medellín",
@@ -3212,7 +3438,7 @@
       "time": "19:00",
       "venue": "Teatro Metropolitano",
       "first_seen": "2026-11-24T10:00:04-05:00",
-      "last_seen": "2026-11-27T11:32:03-05:00",
+      "last_seen": "2026-11-27T12:17:57-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3220,6 +3446,13 @@
           "price_min": 166000,
           "currency": "COP",
           "event_id": "5b0777a840b85217"
+        },
+        {
+          "source": "teatrometropolitano",
+          "url": "https://teatrometropolitano.com/programacion/eventos/lp-all-is-not-lost-2027/389",
+          "price_min": null,
+          "currency": null,
+          "event_id": "952743d1ba55ad93"
         }
       ],
       "status": "active"
@@ -3291,6 +3524,18 @@
       "status": "OK",
       "count": 10,
       "error": ""
+    },
+    {
+      "source": "plazamayor",
+      "status": "OK",
+      "count": 0,
+      "error": "items 5 kept 0"
+    },
+    {
+      "source": "teatrometropolitano",
+      "status": "OK",
+      "count": 6,
+      "error": "items 8 kept 6"
     },
     {
       "source": "ticketmaster",
