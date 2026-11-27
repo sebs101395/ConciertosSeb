@@ -1,7 +1,259 @@
 {
   "version": 2,
-  "updated": "2026-11-27T12:20:29-05:00",
+  "updated": "2026-11-27T12:24:31-05:00",
   "events": [
+    {
+      "id": "474e2fcbe2fb0048",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "Maluma",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "viernes, 05 febrero - 2027",
+      "url": "https://elcorazondebogota.com/eventos/maluma/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2027-02-05",
+      "date_status": "ok",
+      "time": "21:00",
+      "price_min": 216500,
+      "currency": "COP",
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/11/Maluma_800x552.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "6c9f503b0ba7f090",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "CAMILO | TOUR 2026 – SEGUNDA FECHA",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "sábado, 12 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/camilo-tour-2026-segunda-fecha/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-12",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/09/camilo-tour-2026-segunda-fecha.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "89b657d252376e04",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "NEW ORDER",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "miércoles, 09 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/new-order/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-09",
+      "date_status": "ok",
+      "time": "21:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/08/new-order-2.png",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "9cfd378cddd06ac5",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "DESPECHO A 2 VOCES | JESSI URIBE & PAOLA JARA",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "domingo, 20 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-20",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/08/despecho-a-2-voces-jessi-uribe-paola-jara.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "ae0e383a8c8281fd",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "Camilo 2026",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "viernes, 11 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/camilo-2026/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-11",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/06/camilo-2026.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "ae859a386ba9a334",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "La última del año",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "sábado, 28 noviembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/la-ultima-del-ano/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-11-28",
+      "date_status": "ok",
+      "time": "18:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/11/LaUltima_800x552.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "b283b3c98c9b4f1b",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "SODA STEREO – CUARTA FECHA",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "jueves, 10 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/soda-stereo-cuarta-fecha/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-10",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/07/soda-stereo-cuarta-fecha.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "b8821056022eeb20",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "CAMILA | ADIÓS… WORLD TOUR",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "viernes, 27 noviembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/camila-adios-world-tour/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-11-27",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/09/camila-adios-world-tour.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "e3d5994119c9415e",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "Fucks News 2026",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "jueves, 17 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/fucks-news-2026/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-17",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/09/borrador-automatico-944.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "e9c06ef1723b1c56",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "MARTIN GARRIX | AMERICAS TOUR",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "viernes, 04 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/martin-garrix-americas-tour/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-04",
+      "date_status": "ok",
+      "time": "18:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2025/12/martin-garrix-americas-tour.png",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "ed00b3767672b0b4",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "Alcolyrikoz",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "viernes, 18 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/alcolyrikoz/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-18",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/10/borrador-automatico-1137.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
+    {
+      "id": "fb08ade773ee2c42",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "DESPECHO A 2 VOCES | JESSI URIBE & PAOLA JARA – SEGUNDA FECHA",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "sábado, 19 diciembre - 2026",
+      "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha-3/",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "date": "2026-12-19",
+      "date_status": "ok",
+      "time": "19:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/09/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha-3.jpg",
+      "status": "active",
+      "detail_fetched": "2026-11-27T12:24:07-05:00",
+      "links": [],
+      "venue_status": "not_fetched"
+    },
     {
       "id": "aac3433c5a09507e",
       "source": "latiquetera",
@@ -2178,7 +2430,7 @@
       "time": "20:00",
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-11-27T11:32:03-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -2186,6 +2438,13 @@
           "price_min": 239300,
           "currency": "COP",
           "event_id": "2069c4e2e28e32bd"
+        },
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/camila-adios-world-tour/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "b8821056022eeb20"
         }
       ],
       "status": "active"
@@ -2258,7 +2517,7 @@
       "time": "18:00",
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-11-27T11:32:03-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -2266,6 +2525,13 @@
           "price_min": 188000,
           "currency": "COP",
           "event_id": "ff19ca5f8bf0666a"
+        },
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/la-ultima-del-ano/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "ae859a386ba9a334"
         }
       ],
       "status": "active"
@@ -2391,6 +2657,26 @@
       "status": "active"
     },
     {
+      "id": "e9c06ef1723b1c56",
+      "title": "MARTIN GARRIX | AMERICAS TOUR",
+      "city": "Bogotá",
+      "date": "2026-12-04",
+      "time": "18:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/martin-garrix-americas-tour/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "e9c06ef1723b1c56"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "7001f8978c796f6f",
       "title": "MARTIN GARRIX | AMERICAS TOUR - BOGOTÁ",
       "city": "Bogotá",
@@ -2498,7 +2784,7 @@
       "time": "21:00",
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-11-27T10:41:49-05:00",
-      "last_seen": "2026-11-27T11:32:03-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -2506,6 +2792,13 @@
           "price_min": 228000,
           "currency": "COP",
           "event_id": "1640574caf2b5d3a"
+        },
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/new-order/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "89b657d252376e04"
         }
       ],
       "status": "active"
@@ -2571,6 +2864,46 @@
       "status": "active"
     },
     {
+      "id": "b283b3c98c9b4f1b",
+      "title": "SODA STEREO – CUARTA FECHA",
+      "city": "Bogotá",
+      "date": "2026-12-10",
+      "time": "19:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/soda-stereo-cuarta-fecha/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "b283b3c98c9b4f1b"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ae0e383a8c8281fd",
+      "title": "Camilo 2026",
+      "city": "Bogotá",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/camilo-2026/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "ae0e383a8c8281fd"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "d2a258ea1a6f987d",
       "title": "Los Espiritus",
       "city": "Bogotá",
@@ -2586,6 +2919,126 @@
           "price_min": 139000,
           "currency": "COP",
           "event_id": "d2a258ea1a6f987d"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "6c9f503b0ba7f090",
+      "title": "CAMILO | TOUR 2026 – SEGUNDA FECHA",
+      "city": "Bogotá",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/camilo-tour-2026-segunda-fecha/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "6c9f503b0ba7f090"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "e3d5994119c9415e",
+      "title": "Fucks News 2026",
+      "city": "Bogotá",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/fucks-news-2026/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "e3d5994119c9415e"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ed00b3767672b0b4",
+      "title": "Alcolyrikoz",
+      "city": "Bogotá",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/alcolyrikoz/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "ed00b3767672b0b4"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "fb08ade773ee2c42",
+      "title": "DESPECHO A 2 VOCES | JESSI URIBE & PAOLA JARA – SEGUNDA FECHA",
+      "city": "Bogotá",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha-3/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "fb08ade773ee2c42"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "9cfd378cddd06ac5",
+      "title": "DESPECHO A 2 VOCES | JESSI URIBE & PAOLA JARA",
+      "city": "Bogotá",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "9cfd378cddd06ac5"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "474e2fcbe2fb0048",
+      "title": "Maluma",
+      "city": "Bogotá",
+      "date": "2027-02-05",
+      "time": "21:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-11-27T12:24:31-05:00",
+      "last_seen": "2026-11-27T12:24:31-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/maluma/",
+          "price_min": 216500,
+          "currency": "COP",
+          "event_id": "474e2fcbe2fb0048"
         }
       ],
       "status": "active"
@@ -3519,6 +3972,12 @@
     }
   ],
   "health": [
+    {
+      "source": "elcorazon",
+      "status": "OK",
+      "count": 12,
+      "error": ""
+    },
     {
       "source": "latiquetera",
       "status": "OK",
