@@ -5,3 +5,4 @@ T2 | done | drop La Tiquetera events outside Medellín and Bogotá (Chía) | - |
 T3 | review | titles command and by-eye spot-check of merged 0 | - | tasks/T3.md | logs/T3.md | -
 T4 | done | cookbook entry for per-host spacing through an httpx request hook | - | tasks/T4.md | logs/T4.md | R1.1-002
 T5 | done | GENERATION_PLAN wording to PC scheduling | - | tasks/T5.md | logs/T5.md | -
+T6 | done | Teatro Metropolitano source (Medellín) | - | tasks/T6.md | logs/T6.md | R1.1-004
