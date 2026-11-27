@@ -11,6 +11,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--no-telegram", action="store_true", help="do not send Telegram messages")
     run.add_argument("--source", metavar="NAME", help="run only this source")
     sub.add_parser("probe", help="check that each source answers")
+    sub.add_parser("test-telegram", help="send one test message to the configured chat")
     return parser
 
 
@@ -52,7 +53,13 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "probe":
         return probe()
+    from conciertos import telegram
+
+    if args.command == "test-telegram":
+        return telegram.test_message()
     from conciertos.run import run
 
-    code, _new = run(source=args.source)  # --no-telegram: no notifier until T7
+    code, new = run(source=args.source)
+    if not args.no_telegram:
+        telegram.notify(new)  # nothing new on a first run (store.merge)
     return code
