@@ -9,3 +9,6 @@ Conciertos/config.json
 # Python venv
 .venv/
 *.egg-info/
+
+# Scheduled-run state, logs and lock
+var/

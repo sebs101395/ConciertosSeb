@@ -73,9 +73,11 @@ def health_line(h: dict) -> str:
     return line + (f" {h['error']}" if h["status"] == "FAIL" or h["error"] else "")
 
 
-def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, client=None, config: Path = CONFIG):
+def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, client=None, config: Path = CONFIG,
+        health_out: list | None = None):
     """Returns (exit code, new events). Exit 0 when at least one source is OK. A source off in sources.toml
-    prints HEALTH <name> OFF and stays out of results (its links unchanged); --source runs it anyway."""
+    prints HEALTH <name> OFF and stays out of results (its links unchanged); --source runs it anyway.
+    health_out, when given, is extended with this run's own health records (scheduled.py feeds the monitor)."""
     try:
         reg = registry(config)
     except RegistryError as exc:
@@ -103,6 +105,8 @@ def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, cli
     finally:
         if own:
             client.close()
+    if health_out is not None:
+        health_out.extend(health)
     now = store.now_iso()
     events, new = store.merge(
         prev["events"] if prev else None, results, now, store.load_legacy_first_seen(legacy) if prev is None else None
