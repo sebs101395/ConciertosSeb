@@ -10,3 +10,4 @@ T7 | done | Plaza Mayor source (Medellín, JSON) | - | tasks/T7.md | logs/T7.md 
 T8 | done | El Corazón de Bogotá (Movistar Arena) source | - | tasks/T8.md | logs/T8.md | R1.1-003,R1.1-002
 T9 | done | Idartes agenda source (Bogotá) | - | tasks/T9.md | logs/T9.md | R1.1-003
 T10 | done | Comfama agenda source (Medellín), if its check passes | - | tasks/T10.md | logs/T10.md | R1.1-004
+T11 | done | Teatro Mayor source (Bogotá), if the PC can read it | - | tasks/T11.md | logs/T11.md | R1.1-003
