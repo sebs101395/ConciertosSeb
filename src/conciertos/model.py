@@ -38,3 +38,4 @@ class Event:
     status: str = "active"  # one of STATUSES
     detail_fetched: str | None = None  # ISO ts
     links: tuple[str, ...] = ()
+    venue_status: str = "not_fetched"  # one of DATE_STATUSES
