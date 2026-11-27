@@ -4,3 +4,4 @@ T1 | done | package scaffold, Event record and CLI | - | tasks/T1.md | logs/T1.m
 T2 | done | TuBoleta source with saved-page fixtures | - | tasks/T2.md | logs/T2.md | -
 T3 | done | Ticketmaster CO source with saved-page fixture | - | tasks/T3.md | logs/T3.md | R0-001,R0-002
 T4 | done | La Tiquetera: check the redirect, then port or drop | - | tasks/T4.md | logs/T4.md | R0-002
+T5 | review | cloud probe workflow (manual run) | - | tasks/T5.md | logs/T5.md | R0-003
