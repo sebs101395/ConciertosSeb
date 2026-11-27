@@ -69,7 +69,7 @@ Approved: 2026-11-27   Planner: claude-sonnet-5-5/medium   Plan-hash: bfb7f52bec
   note: research R1.1-001 (telegram.py lines), R1.1-002 (message split, credentials order, item f). Cookbook C0001. Never read Conciertos/config.json.
 - T10 | done | title: milestone run on the PC | done-when: `.venv/Scripts/python.exe -m conciertos run --no-telegram` on the PC prints health after de-dup and parsed / stored / merged / removed counts; a check script lists every event still "Consultar fecha" without a date_status and every generic venue without a venue_status, and both lists are empty; the developer sees the counts | deps: T8, T9 | review: yes | verify: bash tools/run.sh m12 -- .venv/Scripts/python.exe -m conciertos run --no-telegram | coder: none | reads: T3, T7, T8
   note: no report covers this task: it uses the run itself. data/events.json is generated: never hand-edit it; commit it only as the run wrote it.
-- T11 | next | title: phase cleanup | done-when: what the project still needs from .run/1.2/ is in its proper place in the repo | deps: T10 | coder: none
+- T11 | done | title: phase cleanup | done-when: what the project still needs from .run/1.2/ is in its proper place in the repo | deps: T10 | coder: none
   note: no report covers this task.
 
 ## Risks
@@ -90,3 +90,4 @@ Approved: 2026-11-27   Planner: claude-sonnet-5-5/medium   Plan-hash: bfb7f52bec
 - 2026-11-27 router: T8 next -> done
 - 2026-11-27 router: T9 next -> done
 - 2026-11-27 router: T10 next -> done
+- 2026-11-27 router: T11 next -> done
