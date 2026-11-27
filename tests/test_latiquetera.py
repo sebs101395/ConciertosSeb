@@ -22,7 +22,7 @@ def test_parse_detail_medellin_event_sold_out():
 def test_parse_detail_bogota_finalizado_not_sold_out():
     d = latiquetera.parse_detail(_detail("latiquetera_detail_bogota.html"))
     assert d["date"] == "2027-03-06" and d["time"] == "20:00"
-    assert d["venue"] == "Centro de Eventos Autopista Norte" and d["price_min"] == 92000
+    assert d["venue"] == "Centro de Eventos Autopista Norte" and d["price_min"] == 115000  # 92000 is a Finalizado presale tier
     assert d["status"] == "active"
 
 

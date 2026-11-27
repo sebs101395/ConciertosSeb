@@ -82,7 +82,10 @@ def parse_detail(html: str) -> dict:
         out["venue"] = (loc.get("name") or None) if isinstance(loc, dict) else None
         img = ev.get("image")
         out["image"] = (img[0] if isinstance(img, list) and img else img) or None
-    prices = [int(x.replace(".", "")) for td in page.css("td")
+    # tiers whose name cell says "Finalizado" are past (not sold-out, not buyable): skip them
+    prices = [int(x.replace(".", "")) for tr in page.css("tr")
+              if (c := tr.css_first("td")) is not None and "Finalizado" not in c.text()
+              for td in tr.css("td")
               for x in re.findall(r"=\s*COP\s*\$\s*([\d.]+)", td.text())]
     if not prices:
         c = page.css_first("p.event-cheapest-ticket")
