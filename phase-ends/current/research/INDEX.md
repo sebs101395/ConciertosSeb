@@ -1,2 +1,6 @@
 # Research reports -- this phase
 # id | task | title | tags | agent | date | lines
+R1.1-001 | Exact signatures and record shapes a phase adding concert sources touches (run.py, source contract, model, store, http, cli, tests, pyproject, telegram) | Concert source interfaces (for phase 1.3 Interfaces section) | conciertos, sources, interfaces, phase-1.3, research | retriever-code | 2026-11-27 | 80 lines
+R1.1-002 | what phase 1.3 (more concert sources, one at a time) must reuse or fix from phase 1.2 task summaries T1-T11 | Phase 1.2 carry-forward for the phase 1.3 planner | phase-1.3, phase-1.2, scraping, detail-pages, httpx, rate-limit, la-tiquetera, chia, merge, cookbook, tests | retriever-digest | 2026-11-27 | 60 lines
+R1.1-003 | phase 1.3 candidate sources for Bogota concert tracker | Bogota concert listing sources: format, fields, robots, overlap; Ticketmaster Discovery CO coverage | bogota, concerts, sources, movistar-arena, idartes, teatro-mayor, ticketmaster-discovery, robots | retriever-web | 2026-11-27 | 44 lines
+R1.1-004 | phase 1.3 candidate sources for Medellin concert tracker | Medellin concert listing sources: format, fields, robots, overlap (verified live) | medellin, concerts, sources, tribe-events, robots, tuboleta | retriever-web | 2026-11-27 | 52 lines
