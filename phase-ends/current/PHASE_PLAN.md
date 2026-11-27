@@ -51,7 +51,7 @@ New (this phase defines them; the expert of T1 may adjust names, then they bind 
 - (none)
 
 ## Tasks
-- T1 | next | title: package scaffold, Event record and CLI | done-when: `.venv/Scripts/python.exe -m conciertos run --help` lists `--no-telegram` and `--source`, and `.venv/Scripts/python.exe -m pytest` runs green with one smoke test | files: pyproject.toml, requirements.txt, conciertos/__init__.py, conciertos/__main__.py, conciertos/cli.py, conciertos/model.py, tests/test_smoke.py, .gitignore | verify: .venv/Scripts/python.exe -m pytest -q
+- T1 | done | title: package scaffold, Event record and CLI | done-when: `.venv/Scripts/python.exe -m conciertos run --help` lists `--no-telegram` and `--source`, and `.venv/Scripts/python.exe -m pytest` runs green with one smoke test | files: pyproject.toml, requirements.txt, conciertos/__init__.py, conciertos/__main__.py, conciertos/cli.py, conciertos/model.py, tests/test_smoke.py, .gitignore | verify: .venv/Scripts/python.exe -m pytest -q
   Research: R0-001. Create `.venv` from `PY`, install `httpx`, `selectolax`, `pytest`, pin exact versions in `requirements.txt`; add `.venv/` to `.gitignore`. If `selectolax` has no wheel for 3.15 and will not build, stop and return `question` with the pip error (fallback options: a 3.12/3.13 interpreter for the venv, or stdlib `html.parser`). Commit the prototype folder `Conciertos/` as the reference (every file except the gitignored `config.json`; confirm with `git check-ignore Conciertos/config.json` before staging), unchanged.
 - T2 | title: TuBoleta source with saved-page fixtures | done-when: `parse()` on the saved Medellín and Bogotá pages returns the same titles as the prototype's regex on the same pages (count printed in the test) and every event has title, city, venue, url | files: conciertos/sources/tuboleta.py, tests/fixtures/tuboleta_*.html, tests/test_tuboleta.py | deps: T1 | verify: .venv/Scripts/python.exe -m pytest -q tests/test_tuboleta.py
   Research: R0-001 (selectors in Interfaces), R0-002 (TuBoleta runs a virtual queue: if the fetch returns a queue page, save it as a fixture too and make `parse` return 0 so health shows FAIL). Save each fixture once with a polite fetch; strip nothing but keep the file as fetched. Test the expected count against a number the test asserts (taken from the fixture), never `> 0` alone.
@@ -79,3 +79,4 @@ New (this phase defines them; the expert of T1 may adjust names, then they bind 
 - The cloud probe may show every source blocked from GitHub's servers (R0-003); that does not fail this phase, it moves those sources to the PC run in 1.4.
 
 ## Changes
+- 2026-11-27 router: T1 next -> done
