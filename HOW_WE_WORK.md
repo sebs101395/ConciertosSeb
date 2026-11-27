@@ -33,17 +33,18 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 | commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes |
 | run | `bash tools/run.sh` | any command that may print >40 lines |
 | curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
-| <!-- TODO PROJECT_TOOL: no source found --> | `<!-- TODO PROJECT_TOOL_COMMAND: no source found -->` | <!-- TODO PROJECT_TOOL_PURPOSE: no source found --> |
+| conciertos | `.venv/Scripts/python.exe -m conciertos run [--no-telegram] [--source NAME]` / `probe` | scrape sources, update `data/events.json`, Telegram; `probe` = per-source health |
 
 ## Skills <!-- roles: expert planner -->
 <!-- one line per captured workflow; the SKILL.md is the canonical text -->
-- <!-- TODO SKILL_NAME: no source found --> — <what it automates, when to invoke it>
+- (none yet)
 
 ## Paths <!-- roles: claude expert coder planner review auditor curator -->
-- Oracles (the ground truth X3 names): <!-- TODO ORACLES: no source found -->
-- Data: <!-- TODO DATA_PATHS: no source found -->
-- Generated (never hand-edited, H1): <!-- TODO GENERATED_PATHS: no source found -->
-- Hand-edited: <!-- TODO HAND_EDITED_PATHS: no source found -->
+- Oracles (the ground truth X3 names): saved pages `tests/fixtures/*.html`; prototype `Conciertos/` (reference, never edited, untracked)
+- Data: `data/events.json` (the one data file)
+- Generated (never hand-edited, H1): `data/events.json` (written by `conciertos run`)
+- Hand-edited: `src/conciertos/` (package; one module per source in `sources/`), `tests/`, `.github/workflows/`, `pyproject.toml`, `requirements.txt`
+- Secrets: `Conciertos/config.json` (Telegram token, gitignored): never Read whole, print, log or commit; code `json.load`s it
 - Scratch: all of a phase's work in `.run/` goes under `.run/<phase>/` (gitignored; never the system temp), nowhere
   else in `.run/`. It is a temp folder only, never a home for long-term content: what the project needs lives in its
   proper place in the repo, and nothing tracked points into `.run/`. A tool or coder deletes the copies it made
@@ -54,21 +55,23 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
   a message naming the command that rebuilds it; it never skips a check quietly.
 
 ## Build / run / test <!-- roles: claude expert coder planner review auditor curator -->
-- Build: `<!-- TODO BUILD_COMMAND: no source found -->`
-- Run: `<!-- TODO RUN_COMMAND: no source found -->`
-- Test / the gate: `<!-- TODO TEST_COMMAND: no source found -->` — green means <!-- TODO GREEN_MEANS: no source found -->
-- Modes: <!-- TODO TEST_MODES: no source found -->
+- Build: `PY -m venv .venv` then `.venv/Scripts/python.exe -m pip install -r requirements.txt -e .`
+- Run: `.venv/Scripts/python.exe -m conciertos run --no-telegram` (drop the flag to send Telegram); health: `... -m conciertos probe`
+- Test / the gate: `.venv/Scripts/python.exe -m pytest -q` — green means all pass (22 at T9), no network
+- Modes: one mode; tests use fixtures + `httpx.MockTransport`, never the network
 Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Conventions & house style <!-- roles: claude expert coder planner review auditor curator -->
-- <!-- TODO PROJECT_CONVENTION: no source found -->
+- Polite visitor: honest UA, no personal data; >= 2 s between requests to a host; timeout 20 s; robots.txt; a blocked source is FAIL, never fought
+- Libraries: `httpx`, `selectolax`, `pytest` only; more needs the three-line justification. `requires-python >=3.12` (Actions runners 3.12)
+- Scope: Medellín and Bogotá only. Agents never push
 <!-- project-specific only; the general house style is in the project-architect skill -->
 
 ## Environment <!-- roles: claude expert coder planner review auditor curator -->
 - OS / shells: Windows / bash, powershell
 - Python: C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe (3.15.2)
-- Pins: <!-- TODO PINS_SUMMARY: no source found --> — detail in `docs/ops/INDEX.md`
-- Harness gotchas that bite here: <!-- TODO HARNESS_GOTCHAS: no source found -->
+- Pins: exact pins in `requirements.txt` (httpx 0.29.0, selectolax 1.0.2, pytest 9.2.0) — detail in `docs/ops/INDEX.md`
+- Harness gotchas that bite here: `.venv/Scripts/` (Windows layout), not `bin/`; package is under `src/`, not repo root
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
 - `docs/ops/INDEX.md` — setup, env, pins, per-topic ops notes
@@ -80,3 +83,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Living docs <!-- roles: claude expert planner curator -->
 - (none yet: `doc`: what it answers; when to update it)
+
+## Standing decisions <!-- roles: claude expert planner review auditor curator -->
+- La Tiquetera stays a source: 2026-11-27 its search URLs returned 200, no redirect to Ticketmaster (T4); recheck if it starts redirecting.
+- Cloud probe: local 2026-11-27 all three OK (tuboleta 46, ticketmaster 48, latiquetera 10); cloud run pending the developer (`docs/ops/cloud-probe.md`, T5).
