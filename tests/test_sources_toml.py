@@ -16,7 +16,8 @@ def ids(tmp_path):
 
 def test_repo_file_matches_modules():
     assert [(m.NAME, on) for m, on in runmod.registry()] == [
-        ("tuboleta", True), ("ticketmaster", True), ("latiquetera", True)]
+        ("tuboleta", True), ("ticketmaster", True), ("latiquetera", True),
+        ("teatrometropolitano", True)]
 
 
 def test_unknown_and_missing_names_stop_run(tmp_path, capsys):

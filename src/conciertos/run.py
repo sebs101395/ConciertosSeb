@@ -61,12 +61,13 @@ def scrape(mod, client: httpx.Client, previous: dict | None = None, now: str | N
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": "0 results"}
     if hasattr(mod, "enrich"):
         found = mod.enrich(found, previous or {}, client, now or store.now_iso())
-    return found, {"source": mod.NAME, "status": "OK", "count": len(found), "error": ""}
+    note = f"items {sum(map(mod.count_items, pages.values()))} kept {len(found)}" if hasattr(mod, "count_items") else ""
+    return found, {"source": mod.NAME, "status": "OK", "count": len(found), "error": note}
 
 
 def health_line(h: dict) -> str:
     line = f"HEALTH {h['source']} {h['status']} {h['count']}"
-    return line + (f" {h['error']}" if h["status"] == "FAIL" else "")
+    return line + (f" {h['error']}" if h["status"] == "FAIL" or h["error"] else "")
 
 
 def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, client=None, config: Path = CONFIG):
