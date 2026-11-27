@@ -52,5 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "probe":
         return probe()
-    print(f"{args.command}: not implemented yet")
-    return 0
+    from conciertos.run import run
+
+    code, _new = run(source=args.source)  # --no-telegram: no notifier until T7
+    return code

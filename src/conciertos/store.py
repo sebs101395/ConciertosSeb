@@ -1,0 +1,81 @@
+"""data/events.json: load, merge one run's results, save atomically.
+
+Safe history (R0-001 item 8): a FAIL source keeps its previous events and adds none;
+an event missing from an OK run stays with `last_seen` unchanged; nothing is new on a
+first run (no data file). `first_seen` is seeded from the prototype's history.json by URL.
+"""
+import json
+import os
+from dataclasses import asdict, fields, replace
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from conciertos.model import Event
+
+BOGOTA = timezone(timedelta(hours=-5), "America/Bogota")  # no DST in Colombia
+VERSION = 1
+
+
+def now_iso() -> str:
+    return datetime.now(BOGOTA).isoformat(timespec="seconds")
+
+
+def load(path: Path) -> dict | None:
+    """The data file as a dict, or None when it does not exist (first run)."""
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    names = {f.name for f in fields(Event)}
+    data["events"] = [Event(**{k: v for k, v in e.items() if k in names}) for e in data["events"]]
+    return data
+
+
+def load_legacy_first_seen(path: Path) -> dict[str, str]:
+    """{url: first_seen ISO with offset} from the prototype's history.json; {} if absent."""
+    if not path.exists():
+        return {}
+    out = {}
+    for rec in json.loads(path.read_text(encoding="utf-8-sig")):
+        url, seen = rec.get("Url"), rec.get("FirstSeen")
+        if url and seen:
+            try:
+                out[url] = datetime.fromisoformat(seen).replace(tzinfo=BOGOTA).isoformat(timespec="seconds")
+            except ValueError:
+                continue
+    return out
+
+
+def merge(
+    previous: list[Event] | None,
+    results: dict[str, list[Event] | None],
+    now: str,
+    legacy: dict[str, str] | None = None,
+) -> tuple[list[Event], list[Event]]:
+    """Merge one run. `results[source]` is None for a FAIL source. Returns (events, new)."""
+    first_run = previous is None
+    by_id = {e.id: e for e in (previous or [])}
+    legacy = legacy or {}
+    new = []
+    for source, found in results.items():
+        if found is None:
+            continue
+        for e in found:
+            old = by_id.get(e.id)
+            if old is not None:
+                by_id[e.id] = replace(e, first_seen=old.first_seen, last_seen=now)
+                continue
+            ev = replace(e, first_seen=legacy.get(e.url, now), last_seen=now)
+            by_id[e.id] = ev
+            if not first_run:
+                new.append(ev)
+    events = sorted(by_id.values(), key=lambda e: (e.source, e.city, e.id))
+    return events, sorted(new, key=lambda e: (e.source, e.city, e.id))
+
+
+def save(path: Path, events: list[Event], health: list[dict], now: str) -> None:
+    """Write atomically: temp file beside the target, then os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"version": VERSION, "updated": now, "events": [asdict(e) for e in events], "health": health}
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
