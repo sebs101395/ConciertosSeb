@@ -59,7 +59,14 @@ def norm_city(city: str) -> str:
 
 def norm_title(title: str, city: str = "") -> str:
     """Accents, case, punctuation, city words, filler words and years removed; falls back to all words."""
+    title = title or ""
+    bare = re.sub(r"\s*\([^()]*\)\s*$", "", title)  # trailing "(Filarmed)" when words remain
+    if _words(bare):
+        title = bare
     words = _words(title)
+    # number markers "n°", "n.°", "nº", "no." before a number -> "n"/"no" tokens: dropped
+    words = [w for i, w in enumerate(words)
+             if not (w in ("n", "no") and i + 1 < len(words) and words[i + 1].isdigit())]
     drop = _TITLE_FILLER | set(_words(city))
     kept = [w for w in words if w not in drop and not re.fullmatch(r"20\d\d", w)]
     return " ".join(kept or words)
