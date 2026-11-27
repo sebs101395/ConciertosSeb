@@ -4,3 +4,4 @@ T1 | done | source toggles in sources.toml, one registry, UNIQUE count per sourc
 T2 | done | drop La Tiquetera events outside Medellín and Bogotá (Chía) | - | tasks/T2.md | logs/T2.md | R1.1-001,R1.1-002
 T3 | review | titles command and by-eye spot-check of merged 0 | - | tasks/T3.md | logs/T3.md | -
 T4 | done | cookbook entry for per-host spacing through an httpx request hook | - | tasks/T4.md | logs/T4.md | R1.1-002
+T5 | done | GENERATION_PLAN wording to PC scheduling | - | tasks/T5.md | logs/T5.md | -
