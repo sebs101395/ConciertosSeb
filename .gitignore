@@ -5,3 +5,7 @@ __pycache__/
 
 # Secrets (Telegram token)
 Conciertos/config.json
+
+# Python venv
+.venv/
+*.egg-info/

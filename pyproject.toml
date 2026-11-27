@@ -1,0 +1,16 @@
+[project]
+name = "conciertos"
+version = "0.1.0"
+description = "Rastreador de conciertos en Medellin y Bogota"
+requires-python = ">=3.12"
+dependencies = ["httpx", "selectolax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
