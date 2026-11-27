@@ -1,2 +1,4 @@
 # Research reports -- this phase
 # id | task | title | tags | agent | date | lines
+R1.1-001 | phase 1.4 plan Interfaces section (scheduled PC runs and alerts) | Interfaces a phase 1.4 scheduled run and run monitor would touch (conciertos) | conciertos, cli, run, telegram, store, events-json, tests, pyproject, gitignore, scheduling, titles | retriever-code | 2026-11-27 | 84 lines
+R1.1-002 | Phase 1.4 plan. Free Task Scheduler setup for `.venv\Scripts\python.exe -m conciertos run` twice a day on a non-always-on Windows 11 Home PC, with missed-run catch-up, install/check/remove, and Telegram failure alerts. | Windows 11 Home scheduled run of conciertos (twice daily, catch-up) + Telegram alerts | phase-1.4, scheduler, windows, telegram, healthchecks, research | retriever-web | 2026-11-27 | 88 lines
