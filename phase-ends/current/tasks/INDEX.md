@@ -9,3 +9,4 @@ T6 | done | run, store and per-source health with safe history | - | tasks/T6.md
 T7 | done | Telegram alerts with safe token handling | - | tasks/T7.md | logs/T7.md | R0-001,R0-003
 T8 | done | live end-to-end run against the prototype | - | tasks/T8.md | logs/T8.md | R0-001
 T9 | done | fill the HOW_WE_WORK card | - | tasks/T9.md | logs/T9.md | -
+T10 | done | phase cleanup | - | tasks/T10.md | logs/T10.md | -
