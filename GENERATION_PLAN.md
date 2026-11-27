@@ -1,4 +1,4 @@
-# Generation 1 — Rastreador confiable en la nube
+# Generation 1 — Rastreador confiable programado en la PC
 
 Goal: a free concert tracker run on a schedule from the developer's PC for Medellín and Bogotá that pulls real dates, venues and prices from more sources than today's three, merges duplicates, warns on Telegram about new concerts and broken sources, and publishes a dashboard on GitHub Pages.
 Done-criteria: one scheduled Windows Task Scheduler run on the PC produces `data/events.json` with every event carrying a real date or an explicit `date_status`, one record per concert across ticket sites, a per-source health line, a Telegram alert only for truly new concerts, and a published dashboard; a week of runs is checked against a hand-made sample (phase 1.6).
@@ -29,7 +29,7 @@ Done-criteria: one scheduled Windows Task Scheduler run on the PC produces `data
 - 1.2 before 1.3: fix the record and the merge on three known sources before adding more; each added source then merges into a sound model instead of multiplying duplicates.
 - 1.3 adds sources one at a time, each toggleable, so a broken or blocked source is isolated.
 - 1.4 after 1.3: the probe from 1.1 and the source list from 1.3 set what the PC job runs; all sources run from the PC (R2: Ticketmaster CO 403 from Actions).
-- 1.5 after 1.4: the dashboard is published by the workflow; until then the old index.html keeps working locally.
+- 1.5 after 1.4: dashboard publishing is decided at 1.5 planning; until then the old index.html keeps working locally.
 - 1.6 last: validation is its own phase and needs a week of real scheduled runs.
 
 ## Standing constraints
