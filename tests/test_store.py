@@ -21,7 +21,7 @@ def fake(name, behaviour):
 
 
 def do_run(tmp_path, monkeypatch, mods, legacy=None):
-    monkeypatch.setattr(runmod, "SOURCES", mods)
+    monkeypatch.setattr(runmod, "registry", lambda config=None: [(m, True) for m in mods])
     code, new = runmod.run(data=tmp_path / "events.json", legacy=legacy or tmp_path / "none.json", client=object())
     return code, new, store.load(tmp_path / "events.json")
 
@@ -118,7 +118,7 @@ def test_new_link_to_known_concert_is_not_new_and_run_prints_counts(tmp_path, mo
     assert new == [] and len(data["events"]) == 2
     saved = json.loads((tmp_path / "events.json").read_text(encoding="utf-8"))["concerts"]
     assert len(saved) == 1 and len(saved[0]["links"]) == 2
-    assert capsys.readouterr().out.splitlines()[-1] == "COUNTS parsed 2 links 2 stored 1 merged 1 removed 0"
+    assert [l for l in capsys.readouterr().out.splitlines() if l.startswith("COUNTS")][-1] == "COUNTS parsed 2 links 2 stored 1 merged 1 removed 0"
     a = link("tuboleta", "fito", "Fito Páez", "2026-12-10", "Teatro Metropolitano")
     b = link("latiquetera", "fito-p", "FITO PAEZ en Medellín", "2026-12-10", "La Tiquetera")
     _, new, _ = do_run(tmp_path, monkeypatch, (fake("tuboleta", [TB, a]), fake("latiquetera", [b])))
@@ -137,7 +137,7 @@ def test_missing_link_marked_removed_never_deleted_and_fail_source_removes_nothi
     _, _, data = do_run(tmp_path, monkeypatch, (fake("a", [ev("1", "a")]), fake("b", RuntimeError("down"))))
     status = {e.id: e.status for e in data["events"]}
     assert status == {"1": "active", "2": "removed", "3": "active"}
-    assert capsys.readouterr().out.splitlines()[-1].endswith("removed 1")
+    assert [l for l in capsys.readouterr().out.splitlines() if l.startswith("COUNTS")][-1].endswith("removed 1")
     _, new, data = do_run(tmp_path, monkeypatch, (fake("a", [ev("1", "a"), ev("2", "a")]), fake("b", [ev("3", "b")])))
     assert new == [] and all(e.status == "active" for e in data["events"])
 

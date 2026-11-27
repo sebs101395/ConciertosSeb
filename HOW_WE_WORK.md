@@ -33,7 +33,7 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 | commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes |
 | run | `bash tools/run.sh` | any command that may print >40 lines |
 | curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
-| conciertos | `.venv/Scripts/python.exe -m conciertos run [--no-telegram] [--source NAME]` / `probe` | scrape sources, update `data/events.json`, Telegram; `probe` = per-source health |
+| conciertos | `.venv/Scripts/python.exe -m conciertos run [--no-telegram] [--source NAME]` / `probe` | scrape sources switched on in `sources.toml`, update `data/events.json`, Telegram; prints HEALTH, COUNTS, UNIQUE per source; `probe` = per-source health |
 
 ## Skills <!-- roles: expert planner -->
 <!-- one line per captured workflow; the SKILL.md is the canonical text -->
@@ -43,7 +43,7 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 - Oracles (the ground truth X3 names): saved pages `tests/fixtures/*.html`; prototype `Conciertos/` (reference, never edited, untracked)
 - Data: `data/events.json` (the one data file)
 - Generated (never hand-edited, H1): `data/events.json` (written by `conciertos run`)
-- Hand-edited: `src/conciertos/` (package; one module per source in `sources/`), `tests/`, `.github/workflows/`, `pyproject.toml`, `requirements.txt`
+- Hand-edited: `sources.toml` (repo root: `name = true|false` per source module, the one registry for run and probe), `src/conciertos/` (package; one module per source in `sources/`), `tests/`, `.github/workflows/`, `pyproject.toml`, `requirements.txt`
 - Secrets: `Conciertos/config.json` (Telegram token, gitignored): never Read whole, print, log or commit; code `json.load`s it
 - Scratch: all of a phase's work in `.run/` goes under `.run/<phase>/` (gitignored; never the system temp), nowhere
   else in `.run/`. It is a temp folder only, never a home for long-term content: what the project needs lives in its
@@ -57,7 +57,7 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 ## Build / run / test <!-- roles: claude expert coder planner review auditor curator -->
 - Build: `PY -m venv .venv` then `.venv/Scripts/python.exe -m pip install -r requirements.txt -e .`
 - Run: `.venv/Scripts/python.exe -m conciertos run --no-telegram` (drop the flag to send Telegram); health: `... -m conciertos probe`
-- Test / the gate: `.venv/Scripts/python.exe -m pytest -q` — green means all pass (22 at T9), no network
+- Test / the gate: `.venv/Scripts/python.exe -m pytest -q` — green means all pass (48 at 1.3 T1), no network
 - Modes: one mode; tests use fixtures + `httpx.MockTransport`, never the network
 Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 

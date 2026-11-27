@@ -44,10 +44,15 @@ def _probe_one(mod) -> str:
 
 
 def probe() -> int:
-    from conciertos.sources import latiquetera, ticketmaster, tuboleta
+    from conciertos.run import RegistryError, registry
 
-    for mod in (tuboleta, ticketmaster, latiquetera):
-        print(_probe_one(mod))
+    try:
+        reg = registry()
+    except RegistryError as exc:
+        print(exc)
+        return 2
+    for mod, on in reg:
+        print(_probe_one(mod) if on else f"PROBE {mod.NAME} OFF")
     return 0
 
 

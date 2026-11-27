@@ -1,0 +1,6 @@
+# Source switches: one line per module in src/conciertos/sources/ (name = true|false).
+# A source set to false is skipped by `run` (HEALTH <name> OFF, its stored links unchanged) and by `probe`;
+# `run --source NAME` still runs it. A name here with no module, or a module missing here, stops the run.
+tuboleta = true
+ticketmaster = true
+latiquetera = true
