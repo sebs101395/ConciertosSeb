@@ -1,6 +1,8 @@
 """Command line: `python -m conciertos run|probe`."""
 import argparse
 
+import httpx
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="conciertos", description="Rastreador de conciertos")
@@ -12,7 +14,43 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def make_client(hook) -> httpx.Client:
+    return httpx.Client(follow_redirects=True, event_hooks={"response": [hook]})
+
+
+def _probe_one(mod) -> str:
+    last = {}
+
+    def hook(response):
+        last["status"] = response.status_code
+        last["host"] = response.url.host
+
+    ok, count, error = False, 0, ""
+    try:
+        with make_client(hook) as client:
+            pages = mod.fetch(client)
+            count = sum(len(mod.parse(html, city)) for city, html in pages.items())
+        ok = count > 0
+    except Exception as exc:
+        error = " ".join(f"{type(exc).__name__}: {exc}".split())[:120]
+    line = (
+        f"PROBE {mod.NAME} {'OK' if ok else 'FAIL'} status={last.get('status', '-')} "
+        f"host={last.get('host', '-')} count={count}"
+    )
+    return line + (f" error={error}" if error else "")
+
+
+def probe() -> int:
+    from conciertos.sources import latiquetera, ticketmaster, tuboleta
+
+    for mod in (tuboleta, ticketmaster, latiquetera):
+        print(_probe_one(mod))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "probe":
+        return probe()
     print(f"{args.command}: not implemented yet")
     return 0
