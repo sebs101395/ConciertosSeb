@@ -7,3 +7,4 @@ T4 | done | La Tiquetera: check the redirect, then port or drop | - | tasks/T4.m
 T5 | review | cloud probe workflow (manual run) | - | tasks/T5.md | logs/T5.md | R0-003
 T6 | done | run, store and per-source health with safe history | - | tasks/T6.md | logs/T6.md | -
 T7 | done | Telegram alerts with safe token handling | - | tasks/T7.md | logs/T7.md | R0-001,R0-003
+T8 | done | live end-to-end run against the prototype | - | tasks/T8.md | logs/T8.md | R0-001
