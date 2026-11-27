@@ -7,3 +7,4 @@ T4 | done | cookbook entry for per-host spacing through an httpx request hook | 
 T5 | done | GENERATION_PLAN wording to PC scheduling | - | tasks/T5.md | logs/T5.md | -
 T6 | done | Teatro Metropolitano source (Medellín) | - | tasks/T6.md | logs/T6.md | R1.1-004
 T7 | done | Plaza Mayor source (Medellín, JSON) | - | tasks/T7.md | logs/T7.md | R1.1-004
+T8 | done | El Corazón de Bogotá (Movistar Arena) source | - | tasks/T8.md | logs/T8.md | R1.1-003,R1.1-002
