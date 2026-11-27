@@ -1,0 +1,15 @@
+HEALTH tuboleta OK 46
+HEALTH ticketmaster OK 24
+HEALTH latiquetera OK 9
+HEALTH teatrometropolitano OK 6 items 8 kept 6
+HEALTH plazamayor OK 0 items 5 kept 0
+HEALTH elcorazon OK 12
+HEALTH idartes OK 9 items 9 kept 9
+COUNTS parsed 106 links 107 stored 103 merged 4 removed 1
+UNIQUE tuboleta 42
+UNIQUE ticketmaster 24
+UNIQUE latiquetera 9
+UNIQUE teatrometropolitano 5
+UNIQUE plazamayor 0
+UNIQUE elcorazon 9
+UNIQUE idartes 9
