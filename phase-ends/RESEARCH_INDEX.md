@@ -1,2 +1,5 @@
 # Research -- cumulative
 # phase | id | task | title | tags | agent | date | lines | path
+1.1 | R0-001 | Survey Conciertos/ prototype for a Python-port rewrite; exact interface shapes with file:line | Concert-tracker prototype survey (Conciertos/) | conciertos, tracker, powershell, scraping, interfaces | retriever-code | 2026-11-27 | 68 lines | phase-1.1/research/R0-001.md
+1.1 | R0-002 | Rank web sources listing upcoming concerts in Medellín/Bogotá by structured-data availability (for a free GitHub Actions tracker) | Concert sources for Medellín and Bogotá: structured data paths and anti-bot | concerts, colombia, medellin, bogota, ticketing, api, json, scraping | retriever-web | 2026-11-27 | 63 lines | phase-1.1/research/R0-002.md
+1.1 | R0-003 | concert tracker hosting architecture and language choice (all-free stack) | Free hosting limits for a twice-daily concert scraper: Actions, Pages, blocking, Telegram, languages | github-actions, github-pages, cron, telegram, cloudflare-workers, scraping, python, powershell | retriever-web | 2026-11-27 | 68 lines | phase-1.1/research/R0-003.md
