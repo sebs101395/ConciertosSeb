@@ -12,7 +12,7 @@ DATA = Path("data/events.json")
 LEGACY = Path("Conciertos/history.json")
 
 
-def scrape(mod, client: httpx.Client) -> tuple[list | None, dict]:
+def scrape(mod, client: httpx.Client, previous: dict | None = None, now: str | None = None) -> tuple[list | None, dict]:
     """(events or None on FAIL, health record). 0 results counts as FAIL."""
     try:
         pages = mod.fetch(client)
@@ -23,6 +23,8 @@ def scrape(mod, client: httpx.Client) -> tuple[list | None, dict]:
     found = list({e.id: e for e in reversed(found)}.values())[::-1]  # de-dup by id, first wins
     if not found:
         return None, {"source": mod.NAME, "status": "FAIL", "count": 0, "error": "0 results"}
+    if hasattr(mod, "enrich"):
+        found = mod.enrich(found, previous or {}, client, now or store.now_iso())
     return found, {"source": mod.NAME, "status": "OK", "count": len(found), "error": ""}
 
 
@@ -41,9 +43,10 @@ def run(source: str | None = None, data: Path = DATA, legacy: Path = LEGACY, cli
     own = client is None
     client = client or make_client()
     results, health = {}, []
+    by_id = {e.id: e for e in prev["events"]} if prev else {}
     try:
         for mod in mods:
-            found, h = scrape(mod, client)
+            found, h = scrape(mod, client, by_id)
             results[mod.NAME] = found
             health.append(h)
             print(health_line(h))
