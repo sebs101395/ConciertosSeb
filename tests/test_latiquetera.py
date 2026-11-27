@@ -74,6 +74,7 @@ def test_chia_card_on_bogota_page_is_dropped():
 def test_untagged_card_dropped_by_detail_address_and_link_marked_removed():
     html = (FIX / "latiquetera_bogota.html").read_text(encoding="utf-8")
     html = html.replace('<div class="item-box-tags"><span>Chía, CDN</span></div>', "")
+    html = html.replace("Sociedad Sinónima en Chía", "Sociedad Sinónima")  # neither tag nor title names the town
     ev = latiquetera.parse(html, "Bogotá")[0]
     assert ev.city == "Bogotá"  # no tag: the page city, until the detail page says otherwise
     assert latiquetera.parse_detail(_detail("latiquetera_detail_bogota.html"))["town"] == "Chía"
@@ -88,3 +89,11 @@ def test_untagged_card_dropped_by_detail_address_and_link_marked_removed():
 
 def test_medellin_detail_town_kept():
     assert latiquetera.parse_detail(_detail("latiquetera_detail_medellin_event.html"))["town"] == "Medellín"
+
+
+def test_title_naming_chia_dropped_without_tag():
+    html = (FIX / "latiquetera_bogota.html").read_text(encoding="utf-8")
+    html = html.replace('<div class="item-box-tags"><span>Chía, CDN</span></div>', "")
+    assert latiquetera.parse(html, "Bogotá") == []
+    assert latiquetera.title_other_town("Sociedad Sinónima en Chía")
+    assert not latiquetera.title_other_town("Concierto en Vivo Medellín")

@@ -17,6 +17,11 @@ BASE = "https://latiquetera.com"
 CITIES = {"Medellín": "medellin", "Bogotá": "bogota"}
 REFETCH = timedelta(days=7)
 _KNOWN = {norm_city(c): c for c in CITIES}
+# towns around Bogotá and Medellín that La Tiquetera lists under those cities; a title naming one is out of scope
+_OTHER_TOWNS = ("chia", "cajica", "zipaquira", "sopo", "cota", "tocancipa", "tenjo", "tabio", "la calera", "funza",
+                "mosquera", "madrid", "soacha", "facatativa", "girardot", "fusagasuga", "envigado", "itagui",
+                "sabaneta", "bello", "rionegro", "la estrella", "caldas", "copacabana", "girardota", "guatape",
+                "la ceja", "el retiro", "marinilla", "santa fe de antioquia")
 
 
 def town_city(town: str | None) -> str | None:
@@ -25,6 +30,12 @@ def town_city(town: str | None) -> str | None:
     if not t:
         return None
     return _KNOWN.get(t, "")
+
+
+def title_other_town(title: str) -> bool:
+    """True when the title names a town outside Medellín and Bogotá ('Sociedad Sinónima en Chía')."""
+    t = f" {norm_city(title)} "
+    return any(f" {w} " in t for w in _OTHER_TOWNS)
 
 
 def fetch(client: httpx.Client) -> dict[str, str]:
@@ -49,8 +60,8 @@ def parse(html: str, city: str) -> list[Event]:
         title = t.text(strip=True)
         tag = card.css_first("div.item-box-tags span")
         own = town_city(tag.text(strip=True) if tag is not None else None)
-        if own == "":
-            continue  # the card names another town
+        if own == "" or title_other_town(title):
+            continue  # the card or the title names another town
         url = urljoin(BASE + "/", a.attributes["href"].strip())
         events.append(
             Event(
