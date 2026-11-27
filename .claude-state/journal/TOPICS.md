@@ -1,0 +1,12 @@
+# Journal records -- rebuilt by tools/records.py index; one line per outcome
+# filed through: 2026-11-27T15:59:15.311Z
+# id | date | kind | status | topic | first sentence | entry
+R1 | 2026-11-27 | decision | in force | Rastreador de conciertos: alcance, nube y programación | Alcance del proyecto: Medellín y Bogotá, con más fuentes que las 3 actuales (TuBoleta, Ticketmaster… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R2 | 2026-11-27 | decision | in force | Rastreador de conciertos: alcance, nube y programación | Programación: todo corre desde la PC con el Programador de tareas de Windows, no en la nube. | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R3 | 2026-11-27 | decision | in force | Rastreador de conciertos: alcance, nube y programación | Los agentes nunca hacen push, ni siquiera cuando el desarrollador lo pidió "por esta vez"; el remot… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R4 | 2026-11-27 | decision | in force | Rastreador de conciertos: alcance, nube y programación | El token de Telegram vive solo en Conciertos/config.json (en .gitignore) o en variables de entorno,… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R5 | 2026-11-27 | finding | in force | Rastreador de conciertos: alcance, nube y programación | Ticketmaster CO bloquea las IP de la nube (403 desde GitHub Actions); TuBoleta y La Tiquetera respo… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R6 | 2026-11-27 | open | in force | Rastreador de conciertos: alcance, nube y programación | Repositorio público o privado (Pages gratis solo con público; recomendado público) -> decidir al pl… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R7 | 2026-11-27 | open | in force | Rastreador de conciertos: alcance, nube y programación | Clave gratuita de la API de Ticketmaster (Discovery); su documentación no lista Colombia -> pedirla… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R8 | 2026-11-27 | open | in force | Rastreador de conciertos: alcance, nube y programación | Ajustes de GENERATION_PLAN por la decisión de PC (meta, fases 1.4, 1.5, 1.6, restricciones de hosti… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
+R9 | 2026-11-27 | open | in force | Rastreador de conciertos: alcance, nube y programación | Probar un envío real de Telegram con el código nuevo (conciertos test-telegram) -> tarea T9 de la f… | .claude-state/journal/2026-11-27/111451-058r-claude-record.md
