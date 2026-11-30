@@ -7,8 +7,13 @@ Built by `tools/phaseend_index.py history` from the PhaseEnds and rebuilt at eac
 - 1.1 | 2026-11-27 | Python core and the three current sources | Phase 1.1 closed.
 - 1.2 | 2026-11-27 | Real data: dates, venues, prices, one record per concert | Phase 1.2 closed.
 - 1.3 | 2026-11-27 | More sources, one at a time | Phase 1.3 closed.
+- 1.4 | 2026-11-30 | Scheduled PC runs and alerts | Phase 1.4 closed.
 
 ## This generation's recaps (1, newest first)
+
+### 1.4: Scheduled PC runs and alerts (2026-11-30)
+
+Phase 1.4 closed. Built: src/conciertos/monitor.py (var/monitor.json: per-source failure streaks, warn on 2nd consecutive FAIL, recovery notice, 24 h gap warning once per gap); `conciertos scheduled` (lock var/scheduled.lock, daily log var/logs/run-YYYY-MM-DD.log kept 30 days, skip if a run finished <3 h ago, Telegram new concerts + warnings, redacted crash alert, exit 1); norm_title drops n°/n.°/nº/no. before a number and a trailing parenthesis (Filarmed pair merges); scripts/schedule.ps1 install/status/run/remove (task ConciertosTracker, user-level, logged-on only, no admin, catch-up after missed start, +2 min after logon); docs/ops/scheduling.md beginner guide; var/ gitignored; 81 tests pass. Milestone verified: scheduler-started logon run 2026-11-30 09:27, result 0, 7 sources OK, 112 stored, 7 merged, Telegram alert received; [PRUEBA T6] gap warning received 2026-11-27. Developer added 12:00 after the tasks (commit 350eab3): runs now 08:00, 12:00, 20:00 + logon. Old prototype task LiveRadar_Conciertos (tracker.ps1 in .gemini/antigravity scratch) disabled, not deleted; old web Conciertos/index.html now stale. Open: data/events.json changes every run and is committed by the developer; public vs private repo at 1.5; developer wants the web (dashboard) next in 1.5, improved over the old Conciertos/index.html; GENERATION_PLAN 1.4 line still says "twice a day".
 
 ### 1.3: More sources, one at a time (2026-11-27)
 

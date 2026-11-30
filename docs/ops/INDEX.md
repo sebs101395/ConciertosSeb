@@ -3,4 +3,5 @@
 - `cloud-probe.md` — does each source answer from a GitHub Actions runner (`.github/workflows/probe.yml`, manual run); local vs cloud results.
 - Build / run / test commands and pins: the card (`HOW_WE_WORK.md`); venv at `.venv/`, pins in `requirements.txt`.
 cloud-probe.md | Cloud probe | 13
-decisions.md | Standing decisions | 4
+decisions.md | Standing decisions | 6
+scheduling.md | Scheduled runs on this PC (Windows Task Scheduler) | 69

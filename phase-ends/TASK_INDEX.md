@@ -35,3 +35,10 @@
 1.3 | T12 | review | milestone run on the PC | - | phase-1.3/tasks/T12.md | phase-1.3/logs/T12.md | -
 1.3 | T13 | done | phase cleanup | - | phase-1.3/tasks/T13.md | phase-1.3/logs/T13.md | -
 1.3 | T14 | done | Drop La Tiquetera events whose title names a town outside Medellín/Bogotá | - | phase-1.3/tasks/T14.md | phase-1.3/logs/T14.md | -
+1.4 | T1 | done | run monitor: per-source failure streaks and run gap | - | phase-1.4/tasks/T1.md | phase-1.4/logs/T1.md | -
+1.4 | T2 | done | `conciertos scheduled` command: log, lock, catch-up, alerts | - | phase-1.4/tasks/T2.md | phase-1.4/logs/T2.md | -
+1.4 | T3 | done | merge "n.° 12" titles: number markers and trailing parenthesis | - | phase-1.4/tasks/T3.md | phase-1.4/logs/T3.md | -
+1.4 | T4 | done | install, status and remove script for the scheduled task | - | phase-1.4/tasks/T4.md | phase-1.4/logs/T4.md | -
+1.4 | T5 | done | docs: scheduling guide, card, decisions, generation plan fixes | - | phase-1.4/tasks/T5.md | phase-1.4/logs/T5.md | -
+1.4 | T6 | review | developer installs the real scheduled task | - | phase-1.4/tasks/T6.md | phase-1.4/logs/T6.md | -
+1.4 | T7 | done | phase cleanup | - | phase-1.4/tasks/T7.md | phase-1.4/logs/T7.md | -
