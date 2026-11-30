@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-11-30T15:32:09.128Z
+# filed through: 2026-11-30T16:02:32.404Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-27 | decision | in force | Rastreador de conciertos: alcance, nube y programación | Alcance del proyecto: Medellín y Bogotá, con más fuentes que las 3 actuales (TuBoleta, Ticketmaster… | .claude-state/journal/2026-11-27.md#111451-058r-claude-record
 R2 | 2026-11-27 | decision | superseded by R19 | Rastreador de conciertos: alcance, nube y programación | Programación: todo corre desde la PC con el Programador de tareas de Windows, no en la nube. | .claude-state/journal/2026-11-27.md#111451-058r-claude-record
@@ -33,4 +33,7 @@ R29 | 2026-11-30 | finding | in force | Rastreador de conciertos: fases 1.3 y 1.
 R30 | 2026-11-30 | decision | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | La web se publica en GitHub Pages y el repositorio ConciertosSeb pasa a ser público. | .claude-state/journal/2026-11-30/104758-034r-claude-record.md
 R31 | 2026-11-30 | decision | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | Cada concierto de la página lleva una imagen, la del campo `image` que ya se guarda de la página de… | .claude-state/journal/2026-11-30/104758-034r-claude-record.md
 R32 | 2026-11-30 | decision | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | El Teatro Metropolitano se muestra en la página pública solo con título, fecha, lugar y enlace de v… | .claude-state/journal/2026-11-30/104758-034r-claude-record.md
-R33 | 2026-11-30 | open | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | Antes de la publicación automática, el desarrollador debe hacer push a mano de los 151 commits pend… | .claude-state/journal/2026-11-30/104758-034r-claude-record.md
+R33 | 2026-11-30 | open | superseded by R36 | Rastreador de conciertos: fase 1.5, web pública con publicación automática | Antes de la publicación automática, el desarrollador debe hacer push a mano de los 151 commits pend… | .claude-state/journal/2026-11-30/104758-034r-claude-record.md
+R34 | 2026-11-30 | finding | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | El historial del repositorio no tiene secretos de Telegram, así que se puede hacer público. | .claude-state/journal/2026-11-30/111747-037r-claude-record.md
+R35 | 2026-11-30 | open | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | Correo del autor (deeper1013@gmail.com) visible en un repositorio público. | .claude-state/journal/2026-11-30/111747-037r-claude-record.md
+R36 | 2026-11-30 | open | in force | Rastreador de conciertos: fase 1.5, web pública con publicación automática | Pasos del desarrollador en T6 pendientes: push, poner en público, Pages, una línea PUBLISH ok de un… | .claude-state/journal/2026-11-30/111747-037r-claude-record.md
