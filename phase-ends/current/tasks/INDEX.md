@@ -2,3 +2,4 @@
 # id | status | title | tags | summary | log | research
 T1 | done | dashboard page: cards with images, filters, badges | - | tasks/T1.md | logs/T1.md | R1.1-001,R1.1-002,R0-001
 T2 | done | page test in headless Edge with sample data | - | tasks/T2.md | logs/T2.md | R1.1-003
+T3 | done | auto-publish data/events.json at the end of each scheduled run | - | tasks/T3.md | logs/T3.md | R1.1-001,R1.1-003
