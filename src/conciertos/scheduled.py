@@ -8,7 +8,7 @@ from pathlib import Path
 
 import httpx
 
-from conciertos import monitor, run as run_mod, store, telegram
+from conciertos import monitor, publish as publish_mod, run as run_mod, store, telegram
 
 LOCK = Path("var/scheduled.lock")
 LOGS = Path("var/logs")
@@ -51,7 +51,20 @@ def _alert(texts: list[str], no_telegram: bool, root: Path, client) -> None:
         telegram.send(texts, *creds, c)
 
 
-def main(no_telegram: bool = False, now=_now, root: Path = Path("."), client=None) -> int:
+def _publish(state, no_publish: bool, no_telegram: bool, now, root: Path, client) -> None:
+    """Publish events.json; never raises, never changes the exit code."""
+    try:
+        if no_publish:
+            print("PUBLISH skip --no-publish")
+            return
+        ok, detail = publish_mod.publish(root)
+        print(f"PUBLISH {'ok' if ok else 'FAIL'} {detail}")
+        _alert(monitor.record_publish(state, ok, detail, now()), no_telegram, root, client)
+    except Exception as exc:  # noqa: BLE001 - publishing must not break the run
+        print(f"PUBLISH FAIL {type(exc).__name__}: {monitor.redact(exc)}")
+
+
+def main(no_telegram: bool = False, no_publish: bool = False, now=_now, root: Path = Path("."), client=None) -> int:
     lock = root / LOCK
     lock.parent.mkdir(parents=True, exist_ok=True)
     age = _lock_age(lock, now()) if lock.exists() else None
@@ -92,6 +105,7 @@ def main(no_telegram: bool = False, now=_now, root: Path = Path("."), client=Non
                                 concerts=store.concerts(saved["events"]) if saved else [])
             if health:
                 _alert(monitor.record(state, health, now()), no_telegram, root, client)
+            _publish(state, no_publish, no_telegram, now, root, client)
             print(f"SCHEDULED done exit {code}")
         except Exception as exc:  # noqa: BLE001 - logged and alerted, exit 1
             code = 1

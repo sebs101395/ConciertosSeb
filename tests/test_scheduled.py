@@ -129,3 +129,63 @@ def test_log_rotation(tmp_path, monkeypatch, creds):
     keep.write_text("x")
     assert scheduled.main(no_telegram=True, now=clock, root=tmp_path) == 0
     assert not old.exists() and keep.exists()
+
+
+@pytest.fixture
+def pub(monkeypatch):
+    calls = []
+    results = []
+
+    def fake(root):
+        calls.append(root)
+        return results.pop(0) if results else (True, "nothing to publish")
+
+    monkeypatch.setattr(scheduled.publish_mod, "publish", fake)
+    return calls, results
+
+
+def test_publish_ok_line_logged(tmp_path, monkeypatch, creds, pub):
+    fake_run(monkeypatch, [OK])
+    assert scheduled.main(now=clock, root=tmp_path, client=recorder()[1]) == 0
+    assert pub[0] == [tmp_path]
+    assert "PUBLISH ok nothing to publish" in log_text(tmp_path)
+
+
+def test_publish_fail_warns_once_over_two_runs_then_recovers(tmp_path, monkeypatch, creds, pub):
+    calls = recorder()[0]
+    pub[1].extend([(False, "boom"), (False, "boom"), (True, "pushed")])
+    for _ in range(3):
+        fake_run(monkeypatch, [OK])
+        set_state(tmp_path, **{k: v for k, v in monitor.load(tmp_path / monitor.STATE).items()
+                               if k == "publish_fails"})
+        client = httpx.Client(transport=httpx.MockTransport(
+            lambda r: calls.append(json.loads(r.content)) or httpx.Response(200, json={"ok": True})))
+        assert scheduled.main(now=clock, root=tmp_path, client=client) == 0
+    texts = [c["text"] for c in calls]
+    assert sum("publicación falló" in t for t in texts) == 1
+    assert sum("recuperada" in t for t in texts) == 1
+    assert "PUBLISH FAIL boom" in log_text(tmp_path)
+
+
+def test_skip_and_crash_do_not_publish(tmp_path, monkeypatch, creds, pub):
+    set_state(tmp_path, last_finished=(NOW - timedelta(hours=1)).isoformat())
+    assert scheduled.main(now=clock, root=tmp_path, client=recorder()[1]) == 0
+    def boom(**kw):
+        raise RuntimeError("x")
+    monkeypatch.setattr(run_mod, "run", boom)
+    set_state(tmp_path)
+    assert scheduled.main(now=clock, root=tmp_path, client=recorder()[1]) == 1
+    assert pub[0] == []
+
+
+def test_no_publish_flag(tmp_path, monkeypatch, creds, pub):
+    fake_run(monkeypatch, [OK])
+    assert scheduled.main(no_publish=True, now=clock, root=tmp_path, client=recorder()[1]) == 0
+    assert pub[0] == [] and "PUBLISH skip" in log_text(tmp_path)
+
+
+def test_publish_exception_keeps_exit_code(tmp_path, monkeypatch, creds, pub):
+    fake_run(monkeypatch, [OK], code=0)
+    monkeypatch.setattr(scheduled.publish_mod, "publish", lambda root: 1 / 0)
+    assert scheduled.main(now=clock, root=tmp_path, client=recorder()[1]) == 0
+    assert "PUBLISH FAIL ZeroDivisionError" in log_text(tmp_path)

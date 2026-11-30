@@ -14,6 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--source", metavar="NAME", help="run only this source")
     sched = sub.add_parser("scheduled", help="unattended run: lock, log file, monitor alerts, notify")
     sched.add_argument("--no-telegram", action="store_true", help="do not send Telegram messages")
+    sched.add_argument("--no-publish", action="store_true", help="do not commit/push data/events.json")
     sub.add_parser("probe", help="check that each source answers")
     sub.add_parser("titles", help="list stored concerts sorted so near-duplicates sit together")
     sub.add_parser("test-telegram", help="send one test message to the configured chat")
@@ -99,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "scheduled":
         from conciertos import scheduled
 
-        return scheduled.main(no_telegram=args.no_telegram)
+        return scheduled.main(no_telegram=args.no_telegram, no_publish=args.no_publish)
     from conciertos import telegram
 
     if args.command == "test-telegram":

@@ -13,11 +13,12 @@ FAILS_TO_ALERT = 2
 GAP = timedelta(hours=24)
 ERR_MAX = 120
 _TOKEN = re.compile(r"(bot)?\d{6,}:[A-Za-z0-9_-]{20,}")
+_URL_AUTH = re.compile(r"://[^/\s@]+@")
 
 
 def fresh() -> dict:
     return {"version": VERSION, "last_started": None, "last_finished": None, "last_ok": None,
-            "gap_alerted": False, "sources": {}}
+            "gap_alerted": False, "publish_fails": 0, "sources": {}}
 
 
 def load(path: Path = STATE) -> dict:
@@ -33,6 +34,7 @@ def load(path: Path = STATE) -> dict:
         print(f"MONITOR state {path} unreadable ({type(e).__name__}): starting fresh")
         return fresh()
     state.setdefault("gap_alerted", False)
+    state.setdefault("publish_fails", 0)
     return state
 
 
@@ -42,6 +44,11 @@ def save(state: dict, path: Path = STATE) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, path)
+
+
+def redact(text) -> str:
+    """Telegram tokens and user:pass@ in URLs removed (cookbook C0001)."""
+    return _URL_AUTH.sub("://<auth>@", _TOKEN.sub("<token>", str(text or "")))
 
 
 def clean_error(error) -> str:
@@ -91,3 +98,18 @@ def record(state: dict, health: list[dict], now: datetime) -> list[str]:
     if any(h.get("status") == "OK" for h in health):
         state["last_ok"] = stamp
     return texts
+
+
+def record_publish(state: dict, ok: bool, detail: str, now: datetime | None = None) -> list[str]:
+    """Publish fail streak: one warning at the first failure, one recovery note after a streak."""
+    stamp = f" - {now.isoformat(timespec='seconds')}" if now else ""
+    fails = state.get("publish_fails", 0)
+    if not ok:
+        state["publish_fails"] = fails + 1
+        if fails == 0:
+            return [f"ALERTA publicación falló: {redact(detail)[:ERR_MAX * 2]}{stamp}"]
+        return []
+    state["publish_fails"] = 0
+    if fails:
+        return [f"publicación recuperada tras {fails} fallos{stamp}"]
+    return []
