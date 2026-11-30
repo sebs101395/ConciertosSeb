@@ -145,7 +145,7 @@
     (c.links || []).forEach(function (l) {
       var href = safeUrl(l.url);
       if (!href) return;
-      var lk = el("a", "concert-link", sourceName(l.source));
+      var lk = el("a", "concert-link src-" + String(l.source || "").replace(/[^a-z0-9_-]/gi, ""), sourceName(l.source));
       lk.href = href;
       lk.target = "_blank";
       lk.rel = "noopener";
