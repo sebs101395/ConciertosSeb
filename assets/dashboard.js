@@ -120,6 +120,7 @@
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
       img.alt = "";
+      img.addEventListener("load", function () { img.classList.add("loaded"); });
       img.addEventListener("error", function () {
         if (img.parentNode) img.parentNode.replaceChild(placeholder(c.city), img);
       });
@@ -128,17 +129,20 @@
     } else {
       media.appendChild(placeholder(c.city));
     }
+    media.appendChild(el("div", "concert-fade"));
     media.appendChild(el("span", "concert-date", dateLabel(c)));
     var badges = el("div", "badges");
     if (isNew(c)) badges.appendChild(el("span", "badge-new", "Nuevo"));
     if (c.status === "sold_out") badges.appendChild(el("span", "badge-soldout", "Agotado"));
     if (badges.childNodes.length) media.appendChild(badges);
+    var over = el("div", "concert-over");
+    over.appendChild(el("span", "city-pill", c.city || ""));
+    over.appendChild(el("h2", "concert-title", c.title || ""));
+    if (c.venue) over.appendChild(el("p", "concert-venue", c.venue));
+    media.appendChild(over);
     a.appendChild(media);
 
     var body = el("div", "concert-body");
-    body.appendChild(el("span", "city-pill", c.city || ""));
-    body.appendChild(el("h2", "concert-title", c.title || ""));
-    if (c.venue) body.appendChild(el("p", "concert-venue", c.venue));
     var price = minPrice(c);
     if (price !== null) body.appendChild(el("p", "concert-price", price === 0 ? "Gratis" : "desde " + money(price)));
     var links = el("div", "links");
@@ -197,10 +201,17 @@
     history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
   }
 
-  function fillCards(box, list) {
+  function fillCards(box, list, headings) {
     while (box.firstChild) box.removeChild(box.firstChild);
     var frag = document.createDocumentFragment();
-    list.forEach(function (c) { frag.appendChild(card(c)); });
+    var last = "";
+    list.forEach(function (c) {
+      if (headings && c.date && monthKey(c) !== last) {
+        last = monthKey(c);
+        frag.appendChild(el("h3", "month-head", monthLabel(last)));
+      }
+      frag.appendChild(card(c));
+    });
     box.appendChild(frag);
   }
 
@@ -217,7 +228,7 @@
     });
     var dated = list.filter(function (c) { return c.date; }),
       undated = list.filter(function (c) { return !c.date; });
-    fillCards($("concerts"), dated);
+    fillCards($("concerts"), dated, true);
     fillCards($("undated-list"), undated);
     $("undated").hidden = undated.length === 0;
     var link = $("undated-link");

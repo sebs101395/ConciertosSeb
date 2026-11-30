@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="assets/dashboard.css">
 </head>
 <body data-state="loading" data-errors="0">
-<header class="top">
+<header class="top" id="top">
   <div class="top-inner">
     <h1>Conciertos en Medellín y Bogotá</h1>
-    <p class="meta"><span id="updated"></span> · <span id="count"></span><a id="undated-link" href="#undated" hidden></a></p>
+    <p class="meta"><span id="updated"></span><span id="count"></span><a id="undated-link" href="#undated" hidden></a></p>
   </div>
 </header>
 <main>
@@ -30,7 +30,7 @@
     <div id="undated-list" class="grid"></div>
   </section>
 </main>
-<footer class="foot"><p>Datos de las boleterías, actualizados a diario. Los precios y la disponibilidad pueden cambiar.</p></footer>
+<footer class="foot"><p>Datos de las boleterías, actualizados a diario. Los precios y la disponibilidad pueden cambiar.</p><p><a class="to-top" href="#top">Volver arriba &uarr;</a></p></footer>
 <script src="assets/dashboard.js"></script>
 </body>
 </html>

@@ -15,10 +15,11 @@ body{margin:0;background:var(--bg);color:var(--text);
 h1{margin:0 0 4px;font-size:1.4rem;line-height:1.2}
 .meta{margin:6px 0 0;font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 #updated{opacity:.85}
+#updated:not(:empty)+#count{margin-left:0}
 #count{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-weight:700}
 main{padding:16px;margin-top:-28px}
 #status{background:#fdecee;color:#8a1625;border:1px solid #f3b6be;border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;background:var(--card);
+.filters{position:sticky;top:8px;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
 .f{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--muted);font-weight:600;min-width:0}
 .f-search{grid-column:1/-1}
@@ -32,15 +33,20 @@ main{padding:16px;margin-top:-28px}
 #undated-link:hover{background:rgba(0,0,0,.4)}
 .empty{text-align:center;color:var(--muted);padding:40px 12px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
-.concert{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+.concert{--ink:#14161e;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
   display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
 .concert:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,24,40,.08),0 12px 28px rgba(20,24,40,.16)}
-.concert-media{position:relative;aspect-ratio:16/9;background:var(--line);overflow:hidden}
-.concert-img,.concert-placeholder{width:100%;height:100%;display:block}
-.concert-img{object-fit:cover}
-.concert-placeholder{display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,hsl(var(--h,260) 70% 45%),hsl(calc(var(--h,260) + 50) 75% 35%))}
-.concert-placeholder svg{width:28%;height:auto;max-height:60%;fill:rgba(255,255,255,.85)}
+.concert-media{position:relative;aspect-ratio:4/3;background:var(--ink);overflow:hidden}
+.concert-img,.concert-placeholder{position:absolute;inset:0;width:100%;height:100%;display:block}
+.concert-img{object-fit:cover;opacity:0;transition:opacity .5s ease}
+.concert-img.loaded{opacity:1}
+.concert-placeholder{display:flex;align-items:flex-start;justify-content:center;padding-top:14%;
+  background:linear-gradient(135deg,hsl(var(--h,260) 70% 45%),hsl(calc(var(--h,260) + 50) 75% 30%))}
+.concert-placeholder svg{width:24%;height:auto;max-height:40%;fill:rgba(255,255,255,.8)}
+.concert-fade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(20,22,30,.45) 0,rgba(20,22,30,0) 22%,rgba(20,22,30,0) 34%,rgba(20,22,30,.82) 66%,var(--ink) 100%)}
+.concert-over{position:absolute;left:0;right:0;bottom:0;padding:0 14px 10px;display:flex;flex-direction:column;gap:4px;
+  text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .concert-media .concert-date{position:absolute;left:10px;top:10px;background:rgba(15,17,23,.82);color:#fff;
   font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px)}
 .badges{position:absolute;right:10px;top:10px;display:flex;gap:6px}
@@ -48,14 +54,16 @@ main{padding:16px;margin-top:-28px}
   color:#fff;padding:4px 8px;border-radius:999px}
 .badge-new{background:var(--new)}
 .badge-soldout{background:var(--sold)}
-.concert-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.city-pill{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;
+.concert-body{padding:4px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.city-pill{align-self:flex-start;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;text-shadow:none;
   background:hsl(var(--h,260) 70% 92%);color:hsl(var(--h,260) 60% 28%)}
-@media (prefers-color-scheme:dark){.city-pill{background:hsl(var(--h,260) 40% 22%);color:hsl(var(--h,260) 80% 85%)}}
-.concert-title{margin:2px 0 0;font-size:1.12rem;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
-.concert-venue{margin:0;color:var(--muted);font-size:.88rem}
-.concert-price{margin:0;font-weight:800;font-size:.95rem;color:var(--accent)}
+.concert-title{margin:0;font-size:1.15rem;line-height:1.25;font-weight:800;overflow-wrap:anywhere;color:#fff}
+.concert-venue{margin:0;color:rgba(255,255,255,.85);font-size:.88rem}
+.concert-price{margin:0;font-weight:800;font-size:.95rem;color:#c4b2ff}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.month-head{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;display:flex;align-items:center;gap:10px;text-transform:capitalize}
+.month-head::before{content:"";width:6px;height:1.1em;border-radius:3px;background:linear-gradient(#4b1fd1,#c0267a)}
+.month-head:first-child{margin-top:0}
 .concert-link{background:var(--accent);color:var(--accent-text);text-decoration:none;font-size:.82rem;
   font-weight:600;padding:7px 12px;border-radius:9px}
 .concert-link{transition:transform .1s,filter .15s}
@@ -69,6 +77,11 @@ main{padding:16px;margin-top:-28px}
 .src-idartes{background:#1971c2}
 .foot{max-width:1280px;margin:24px auto 0;padding:20px 16px 32px;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
 .foot p{margin:0}
+.foot p+p{margin-top:8px}
+.to-top{color:var(--accent);font-weight:600;text-decoration:none}
+html{scroll-behavior:smooth}
+#undated{scroll-margin-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.concert-img{transition:none}}
 .concert-link:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media (min-width:600px){
   .filters{grid-template-columns:2fr repeat(4,1fr)}
@@ -77,4 +90,10 @@ main{padding:16px;margin-top:-28px}
 @media (min-width:700px){
   .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
   h1{font-size:1.8rem}
+}
+@media (max-width:599px){
+  .filters{display:flex;overflow-x:auto;gap:8px;padding:8px;top:4px;border-radius:12px}
+  .f{flex:0 0 118px;font-size:.65rem}
+  .f-search{flex-basis:150px}
+  .f input,.f select{padding:6px 8px;font-size:.85rem}
 }
