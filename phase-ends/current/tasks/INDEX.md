@@ -7,3 +7,4 @@ T4 | done | Check the whole git history for secrets before the repo goes public 
 T5 | done | retire the prototype, update docs and card | - | tasks/T5.md | logs/T5.md | -
 T6 | review | developer publishes the site and sees one automatic publish | - | tasks/T6.md | logs/T6.md | R1.1-003
 T8 | done | Ticketmaster sold-out status and visible undated concerts | - | tasks/T8.md | logs/T8.md | -
+T9 | review | developer publishes the site and sees one automatic publish (after T8) | - | tasks/T9.md | logs/T9.md | -
