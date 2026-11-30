@@ -1,2 +1,5 @@
 # Research reports -- this phase
 # id | task | title | tags | agent | date | lines
+R1.1-001 | phase 1.5 plan ## Interfaces section and task briefs (auto-publish data/events.json, static dashboard) | Phase 1.5 interfaces: scheduled run, monitor, CLI, Event shape, tests, schedule.ps1, dashboard | phase-1.5, interfaces, scheduled, monitor, cli, events-json, tests, schedule-ps1 | retriever-code | 2026-11-30 | 64 lines
+R1.1-002 | map 1.4 recap, 1.4 task gotchas, ops docs lines, R0-001/R0-003 dashboard and Pages findings, 1.2 image sources (for the 1.5 plan) | Phase 1.5 inputs: what dashboard + auto-push must reuse, respect or update | phase-1.5, dashboard, github-pages, scheduled, git-push, docs-update, image-field | retriever-digest | 2026-11-30 | 71 lines
+R1.1-003 | phase 1.5 plan (dashboard on GitHub Pages, page test, auto-publish from scheduled run) | GitHub Pages dashboard, git push auth, and headless Edge test facts (2025-2026) | github-pages, jekyll, git, git-credential-manager, edge-headless, hotlink, phase-1.5 | retriever-web | 2026-11-30 | 60 lines
