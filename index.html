@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciertos en Medellín y Bogotá</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body data-state="loading" data-errors="0">
+<header class="top">
+  <div class="top-inner">
+    <h1>Conciertos en Medellín y Bogotá</h1>
+    <p class="meta"><span id="updated"></span> · <span id="count"></span></p>
+  </div>
+</header>
+<main>
+  <div id="status" role="alert" hidden></div>
+  <form class="filters" id="filters" onsubmit="return false">
+    <label class="f f-search">Buscar<input id="f-search" type="search" placeholder="Artista o lugar" autocomplete="off"></label>
+    <label class="f">Ciudad<select id="f-city"></select></label>
+    <label class="f">Fuente<select id="f-source"></select></label>
+    <label class="f">Lugar<select id="f-venue"></select></label>
+    <label class="f">Mes<select id="f-month"></select></label>
+  </form>
+  <div id="empty" class="empty" hidden>No hay conciertos con estos filtros</div>
+  <section id="concerts" class="grid"></section>
+</main>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>
