@@ -43,7 +43,7 @@
   function utcDate(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
 
   function dateLabel(c) {
-    if (!c.date) return "Fecha por confirmar";
+    if (!c.date) return "Sin fecha confirmada";
     var parts = new Intl.DateTimeFormat("es-CO", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
       .formatToParts(utcDate(c.date));
     var o = {};
@@ -197,6 +197,13 @@
     history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
   }
 
+  function fillCards(box, list) {
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var frag = document.createDocumentFragment();
+    list.forEach(function (c) { frag.appendChild(card(c)); });
+    box.appendChild(frag);
+  }
+
   function render() {
     var city = $("f-city").value, source = $("f-source").value, venue = $("f-venue").value,
       month = $("f-month").value, q = norm($("f-search").value.trim());
@@ -208,12 +215,15 @@
       if (q && norm(c.title).indexOf(q) < 0 && norm(c.venue).indexOf(q) < 0) return false;
       return true;
     });
-    var box = $("concerts");
-    while (box.firstChild) box.removeChild(box.firstChild);
-    var frag = document.createDocumentFragment();
-    list.forEach(function (c) { frag.appendChild(card(c)); });
-    box.appendChild(frag);
-    $("count").textContent = list.length === 1 ? "1 concierto" : list.length + " conciertos";
+    var dated = list.filter(function (c) { return c.date; }),
+      undated = list.filter(function (c) { return !c.date; });
+    fillCards($("concerts"), dated);
+    fillCards($("undated-list"), undated);
+    $("undated").hidden = undated.length === 0;
+    var link = $("undated-link");
+    link.hidden = undated.length === 0;
+    link.textContent = undated.length + " sin fecha confirmada";
+    $("count").textContent = dated.length === 1 ? "1 concierto" : dated.length + " conciertos";
     $("empty").hidden = list.length !== 0;
     syncUrl();
   }

@@ -22,6 +22,10 @@ main{padding:16px}
 .f input,.f select{font:inherit;font-size:.95rem;font-weight:400;color:var(--text);background:var(--card);
   border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
 .f input:focus,.f select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.undated{margin-top:32px}
+.undated-title{margin:0 0 12px;font-size:1.2rem}
+#undated-link::before{content:" · ";color:inherit}
+#undated-link{color:inherit}
 .empty{text-align:center;color:var(--muted);padding:40px 12px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 .concert{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);

@@ -61,8 +61,24 @@ def parse(html: str, city: str) -> list[Event]:
     return events
 
 
+def _sold_out(ev: dict, html: str) -> bool:
+    """True only on a real marker: a JSON-LD offer availability ending in SoldOut, or an embedded
+    sale-buttons list (seen on a saved Don Omar Bogota page) whose every button is titled "Agotado"."""
+    for o in ev.get("offers") or []:
+        if isinstance(o, dict) and str(o.get("availability") or "").endswith("SoldOut"):
+            return True
+    for m in re.finditer(r'"buttons":(\[[^\]]*\])', html):
+        try:
+            titles = [str(b.get("title", "")).strip().lower() for b in json.loads(m.group(1))]
+        except (ValueError, AttributeError):
+            continue
+        if titles and all(t == "agotado" for t in titles):
+            return True
+    return False
+
+
 def parse_detail(html: str) -> dict:
-    """Pure: detail html -> venue, date (ISO|None), time, date_raw, price_min, currency, image, statuses.
+    """Pure: detail html -> venue, date (ISO|None), time, date_raw, price_min, currency, image, statuses, status (sold_out|active).
     No JSON-LD Event block -> blocked (the 'actividad sospechosa' text is in every page, never a signal).
     Date comes from embedded startDateString (local time); JSON-LD startDate is UTC and unused."""
     page = HTMLParser(html)
@@ -76,9 +92,11 @@ def parse_detail(html: str) -> dict:
             ev = data
             break
     out = {"venue": None, "date": None, "time": None, "date_raw": None, "price_min": None,
-           "currency": "COP", "image": None, "date_status": "blocked", "venue_status": "blocked"}
+           "currency": "COP", "image": None, "date_status": "blocked", "venue_status": "blocked",
+           "status": "active"}
     if ev is None:
         return out
+    out["status"] = "sold_out" if _sold_out(ev, html) else "active"
     loc = ev.get("location") or {}
     name = (loc.get("name") or "").strip()
     city = ((loc.get("address") or {}).get("addressLocality") or "").strip()
@@ -109,7 +127,7 @@ def parse_detail(html: str) -> dict:
 
 
 _DETAIL = ("date", "date_status", "date_raw", "time", "price_min", "currency", "image",
-           "detail_fetched", "venue", "venue_status")
+           "detail_fetched", "venue", "venue_status", "status")
 
 
 def enrich(events: list[Event], previous: dict, client: httpx.Client, now_iso: str,

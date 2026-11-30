@@ -19,9 +19,11 @@ PNG = bytes.fromhex(
     "0000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
 
 # expected visible ids, in order: date, undated last, then time
-ALL = ["c-b", "c-a", "c-c", "c-d", "c-e"]
+DATED = ["c-b", "c-a", "c-c", "c-d"]
+UNDATED = ["c-e"]
+ALL = DATED + UNDATED
 QUERIES = {
-    "": ALL,
+    "": ALL,  # ids() lists #concerts then #undated
     "city=" + quote("Bogotá"): ["c-b", "c-d"],
     "source=ticketmaster": ["c-a", "c-d"],
     "venue=" + quote("Teatro Y"): ["c-d"],
@@ -71,7 +73,7 @@ def dumps(tmp_path_factory):
 
 
 def ids(tree):
-    return [a.attributes["data-id"] for a in tree.css("#concerts article.concert")]
+    return [a.attributes["data-id"] for a in tree.css("#concerts article.concert, #undated article.concert")]
 
 
 def test_ready_and_clean(dumps):
@@ -81,7 +83,24 @@ def test_ready_and_clean(dumps):
 
 
 def test_order_and_hidden(dumps):
-    assert ids(dumps[""]) == ALL  # past and removed absent, undated last
+    t = dumps[""]
+    assert ids(t) == ALL  # past and removed absent
+    assert [a.attributes["data-id"] for a in t.css("#concerts article.concert")] == DATED
+    sec = t.css_first("section#undated")
+    assert sec.css_first("h2").text() == "Sin fecha confirmada" and "hidden" not in sec.attributes
+    assert [a.attributes["data-id"] for a in sec.css("article.concert")] == UNDATED
+    secs = [n.attributes.get("id") for n in t.css("main > section")]
+    assert secs == ["concerts", "undated"]  # the undated section follows #concerts
+    link = t.css_first("a#undated-link")
+    assert link.attributes["href"] == "#undated" and "hidden" not in link.attributes
+    assert link.text() == "1 sin fecha confirmada"
+    assert t.css_first("#count").text() == "4 conciertos"
+
+
+def test_undated_hidden_when_none(dumps):
+    t = dumps["city=" + quote("Bogotá")]
+    assert "hidden" in t.css_first("section#undated").attributes
+    assert "hidden" in t.css_first("a#undated-link").attributes
 
 
 def test_badges(dumps):
@@ -91,7 +110,7 @@ def test_badges(dumps):
     assert [n.parent.parent.parent.attributes["data-id"] for n in t.css(".badge-soldout")] == ["c-b"]
     assert card("c-b").css_first(".concert-price").text() == "Gratis"
     assert [a.text() for a in card("c-a").css("a.concert-link")] == ["TuBoleta", "Ticketmaster"]
-    assert card("c-e").css_first(".concert-date").text() == "Fecha por confirmar"
+    assert card("c-e").css_first(".concert-date").text() == "Sin fecha confirmada"
 
 
 def test_hostile_title_is_text(dumps):

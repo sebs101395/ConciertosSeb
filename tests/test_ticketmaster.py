@@ -102,3 +102,31 @@ def test_enrich_cache_skip_and_refetch():
     out = ticketmaster.enrich([ev, replace(ev, id="b")], {ev.id: old}, client, now, sleeps.append)
     assert len(hits) == 2 and out[0].date == "2027-04-11" and out[0].detail_fetched == now
     assert sleeps == [2]
+
+
+def test_parse_detail_status_sold_out_and_on_sale():
+    # real saved pages: Bogota has one sale button titled "Agotado"; Medellin has two dated sale buttons
+    assert ticketmaster.parse_detail(_detail("ticketmaster_detail_soldout_bogota.html"))["status"] == "sold_out"
+    assert ticketmaster.parse_detail(_detail("ticketmaster_detail_onsale_medellin.html"))["status"] == "active"
+    assert ticketmaster.parse_detail(_detail("ticketmaster_detail_medellin.html"))["status"] == "active"
+
+
+def test_parse_detail_jsonld_availability_sold_out():
+    page = _detail("ticketmaster_detail_medellin.html").replace(
+        '"priceCurrency":"COP"', '"availability":"https://schema.org/SoldOut","priceCurrency":"COP"')
+    assert ticketmaster.parse_detail(page)["status"] == "sold_out"
+
+
+def test_blocked_page_leaves_status_unchanged():
+    import httpx
+    from dataclasses import replace
+
+    assert ticketmaster.parse_detail("<html>actividad sospechosa</html>")["status"] == "active"
+    ev, now = _ev(), "2026-11-27T10:00:00-05:00"
+    good = replace(ev, status="sold_out", date_status="ok", venue_status="ok", venue="Good",
+                   detail_fetched="2026-11-01T10:00:00-05:00")
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="<html>actividad sospechosa</html>")))
+    out = ticketmaster.enrich([ev], {ev.id: good}, client, now, lambda s: None)
+    assert out[0].status == "sold_out"
+    fresh = replace(good, detail_fetched="2026-11-26T10:00:00-05:00")
+    assert ticketmaster.enrich([ev], {ev.id: fresh}, client, now, lambda s: None)[0].status == "sold_out"

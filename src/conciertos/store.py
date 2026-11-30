@@ -101,8 +101,8 @@ def merge(
 
 
 def concert_status(members: list[Event], date: str | None, today: str) -> str:
-    """removed: every link removed; past: date before today; sold_out: every live link sold out (only
-    La Tiquetera's "Agotado" sets a link sold_out, T2)."""
+    """removed: every link removed; past: date before today; sold_out: every live link sold out (La Tiquetera's
+    "Agotado" and Ticketmaster's sold-out marker, T8, set a link sold_out)."""
     live = [m for m in members if m.status != "removed"]
     if not live:
         return "removed"

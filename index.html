@@ -11,7 +11,7 @@
 <header class="top">
   <div class="top-inner">
     <h1>Conciertos en Medellín y Bogotá</h1>
-    <p class="meta"><span id="updated"></span> · <span id="count"></span></p>
+    <p class="meta"><span id="updated"></span> · <span id="count"></span><a id="undated-link" href="#undated" hidden></a></p>
   </div>
 </header>
 <main>
@@ -25,6 +25,10 @@
   </form>
   <div id="empty" class="empty" hidden>No hay conciertos con estos filtros</div>
   <section id="concerts" class="grid"></section>
+  <section id="undated" class="undated" hidden>
+    <h2 class="undated-title">Sin fecha confirmada</h2>
+    <div id="undated-list" class="grid"></div>
+  </section>
 </main>
 <script src="assets/dashboard.js"></script>
 </body>
