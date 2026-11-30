@@ -1,13 +1,13 @@
 # Install, check, run or remove the Windows scheduled task for `conciertos scheduled`.
 # Usage (Windows PowerShell 5.1):
-#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 install [-Name X] [-Times 08:00,20:00] [-NoTelegram]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 install [-Name X] [-Times 08:00,12:00,20:00] [-NoTelegram]
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 status|run|remove [-Name X]
 param(
     [Parameter(Mandatory = $true, Position = 0)]
     [ValidateSet('install', 'status', 'remove', 'run')]
     [string]$Command,
     [string]$Name = 'ConciertosTracker',
-    [string[]]$Times = @('08:00', '20:00'),
+    [string[]]$Times = @('08:00', '12:00', '20:00'),
     [switch]$NoTelegram
 )
 $ErrorActionPreference = 'Stop'

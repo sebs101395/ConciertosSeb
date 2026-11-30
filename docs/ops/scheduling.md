@@ -1,6 +1,6 @@
 # Scheduled runs on this PC (Windows Task Scheduler)
 
-The tracker runs by itself twice a day (08:00 and 20:00) and 2 minutes after you log on to Windows.
+The tracker runs by itself three times a day (08:00, 12:00 and 20:00) and 2 minutes after you log on to Windows.
 The job is called `ConciertosTracker`. It runs `pythonw -m conciertos scheduled` from the repo folder,
 with no window, as your own user, no admin needed. All commands below are typed in a terminal opened
 in the repo folder (`C:\Users\Soporte Inteccon\Videos\Codes`).
@@ -9,7 +9,7 @@ in the repo folder (`C:\Users\Soporte Inteccon\Videos\Codes`).
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 install
 ```
-It prints `Installed task 'ConciertosTracker': daily at 08:00, 20:00 and 2 min after logon.`
+It prints `Installed task 'ConciertosTracker': daily at 08:00, 12:00, 20:00 and 2 min after logon.`
 Options: `-Times 07:00,19:00` other times; `-NoTelegram` runs without sending messages (for trying it out);
 `-Name X` another task name. Running install again replaces the task (safe).
 
