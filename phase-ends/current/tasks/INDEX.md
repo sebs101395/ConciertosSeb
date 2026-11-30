@@ -6,3 +6,4 @@ T3 | done | auto-publish data/events.json at the end of each scheduled run | - |
 T4 | done | Check the whole git history for secrets before the repo goes public | - | tasks/T4.md | logs/T4.md | -
 T5 | done | retire the prototype, update docs and card | - | tasks/T5.md | logs/T5.md | -
 T6 | review | developer publishes the site and sees one automatic publish | - | tasks/T6.md | logs/T6.md | R1.1-003
+T8 | done | Ticketmaster sold-out status and visible undated concerts | - | tasks/T8.md | logs/T8.md | -
