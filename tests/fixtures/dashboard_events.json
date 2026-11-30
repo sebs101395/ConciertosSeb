@@ -1,0 +1,301 @@
+{
+ "version": 2,
+ "updated": "2026-11-30T12:00:00+00:00",
+ "events": [
+  {
+   "id": "e-a1",
+   "source": "tuboleta",
+   "city": "Medellín",
+   "title": "Alfa",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-a1",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": "http://127.0.0.1:PORT/img.png",
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  },
+  {
+   "id": "e-a2",
+   "source": "ticketmaster",
+   "city": "Medellín",
+   "title": "Alfa",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-a2",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": null,
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  },
+  {
+   "id": "e-b",
+   "source": "latiquetera",
+   "city": "Bogotá",
+   "title": "Beta",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-b",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": null,
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  },
+  {
+   "id": "e-c",
+   "source": "tuboleta",
+   "city": "Medellín",
+   "title": "<img src=x onerror=alert(1)>",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-c",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": "http://127.0.0.1:PORT/img.png",
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  },
+  {
+   "id": "e-d",
+   "source": "ticketmaster",
+   "city": "Bogotá",
+   "title": "Delta",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-d",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": null,
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  },
+  {
+   "id": "e-e",
+   "source": "latiquetera",
+   "city": "Medellín",
+   "title": "Eco",
+   "venue": null,
+   "date_raw": "",
+   "url": "https://example.com/e-e",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "date": "2099-01-01",
+   "date_status": "ok",
+   "time": null,
+   "price_min": null,
+   "currency": "COP",
+   "image": null,
+   "status": "active",
+   "detail_fetched": false,
+   "links": [],
+   "venue_status": "ok"
+  }
+ ],
+ "concerts": [
+  {
+   "id": "c-a",
+   "title": "Alfa",
+   "city": "Medellín",
+   "date": "2099-03-10",
+   "time": null,
+   "venue": "Teatro X",
+   "first_seen": "2026-11-29T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "tuboleta",
+     "url": "https://example.com/e-a1",
+     "price_min": 50000,
+     "currency": "COP",
+     "event_id": "e-a1"
+    },
+    {
+     "source": "ticketmaster",
+     "url": "https://example.com/e-a2",
+     "price_min": 60000,
+     "currency": "COP",
+     "event_id": "e-a2"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "c-b",
+   "title": "Beta",
+   "city": "Bogotá",
+   "date": "2099-01-05",
+   "time": null,
+   "venue": "Movistar Arena",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "latiquetera",
+     "url": "https://example.com/e-b",
+     "price_min": 0,
+     "currency": "COP",
+     "event_id": "e-b"
+    }
+   ],
+   "status": "sold_out"
+  },
+  {
+   "id": "c-c",
+   "title": "<img src=x onerror=alert(1)>",
+   "city": "Medellín",
+   "date": "2099-03-10",
+   "time": "20:00",
+   "venue": "Teatro X",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "tuboleta",
+     "url": "https://example.com/e-c",
+     "price_min": 30000,
+     "currency": "COP",
+     "event_id": "e-c"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "c-d",
+   "title": "Delta",
+   "city": "Bogotá",
+   "date": "2099-04-01",
+   "time": null,
+   "venue": "Teatro Y",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "ticketmaster",
+     "url": "https://example.com/e-d",
+     "price_min": 85000,
+     "currency": "COP",
+     "event_id": "e-d"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "c-e",
+   "title": "Eco",
+   "city": "Medellín",
+   "date": null,
+   "time": null,
+   "venue": null,
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "latiquetera",
+     "url": "https://example.com/e-e",
+     "price_min": null,
+     "currency": "COP",
+     "event_id": "e-e"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "c-past",
+   "title": "Pasado",
+   "city": "Cali",
+   "date": "2000-05-05",
+   "time": null,
+   "venue": "Fantasma",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "plazamayor",
+     "url": "https://example.com/e-p",
+     "price_min": null,
+     "currency": "COP",
+     "event_id": "e-p"
+    }
+   ],
+   "status": "past"
+  },
+  {
+   "id": "c-rem",
+   "title": "Removido",
+   "city": "Cali",
+   "date": "2099-06-06",
+   "time": null,
+   "venue": "Fantasma",
+   "first_seen": "2026-11-20T12:00:00+00:00",
+   "last_seen": "2026-11-30T12:00:00+00:00",
+   "links": [
+    {
+     "source": "plazamayor",
+     "url": "https://example.com/e-r",
+     "price_min": null,
+     "currency": "COP",
+     "event_id": "e-r"
+    }
+   ],
+   "status": "removed"
+  }
+ ],
+ "health": [
+  {
+   "source": "tuboleta",
+   "status": "OK",
+   "count": 1,
+   "error": null
+  },
+  {
+   "source": "ticketmaster",
+   "status": "OK",
+   "count": 1,
+   "error": null
+  },
+  {
+   "source": "latiquetera",
+   "status": "OK",
+   "count": 1,
+   "error": null
+  }
+ ]
+}
