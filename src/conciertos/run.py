@@ -12,7 +12,7 @@ from conciertos import sources as sources_pkg
 
 CONFIG = Path("sources.toml")
 DATA = Path("data/events.json")
-LEGACY = Path("Conciertos/history.json")
+LEGACY = Path("data/legacy_history.json")
 
 
 class RegistryError(Exception):

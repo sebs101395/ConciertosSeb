@@ -8,7 +8,7 @@ from conciertos.sources import tuboleta
 
 FIX = Path(__file__).parent / "fixtures"
 
-# Oracle: the prototype regex, Conciertos/tracker.ps1:138
+# Oracle: the prototype regex, docs/retired/Conciertos/tracker.ps1:138
 PATTERN = re.compile(
     r'<a class="content-link-container[^"]*" href="(?P<url>[^"]+)".*?'
     r'<div class="fs-8 fs-md-7 text-uppercase fw-bold mb-1">\s*<span>\s*(?P<title>[^<]+?)\s*</span>.*?'

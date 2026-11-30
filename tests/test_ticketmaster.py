@@ -6,7 +6,7 @@ from conciertos.sources import ticketmaster
 
 FIX = Path(__file__).parent / "fixtures"
 
-# Oracle: the prototype regex, Conciertos/tracker.ps1:185
+# Oracle: the prototype regex, docs/retired/Conciertos/tracker.ps1:185
 PATTERN = re.compile(
     r"""<div role="listitem" class="grid_element">\s*<a href=['"](?P<url>[^'"]+)['"][^>]*>.*?"""
     r"""<h3 class="item_title">(?P<title>[^<]+)</h3>\s*<strong>(?P<date>[^<]+)</strong>\s*<span>(?P<city>[^<]+)</span>""",

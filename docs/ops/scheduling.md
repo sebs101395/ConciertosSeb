@@ -65,5 +65,6 @@ the last one is skipped. Runs on battery are allowed; a run is stopped after 30 
 
 ## data/events.json changes after each run
 Each real run rewrites `data/events.json` (events, health, update time). So `git status` shows it
-modified most of the time: that is expected. Nothing is committed automatically: commit it yourself
-when you want a snapshot, e.g. `git add data/events.json` then `git commit -m "update events"`, and push.
+modified only briefly: at the end of each run the scheduled program commits `data/events.json` and pushes
+`main`, which updates the public page (agents never push). Details, warnings and how to turn it off:
+`publishing.md`.

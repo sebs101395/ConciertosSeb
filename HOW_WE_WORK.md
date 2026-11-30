@@ -13,7 +13,7 @@ rules `rules/INDEX.md`; techniques `cookbook/INDEX.md`; ops detail `docs/ops/IND
 Who: Sebas. Experience: beginer. Domain: none.
 Preferences: recommendations, not questions. Plain-English recaps at phase end. A notification
 whenever anything waits on them. Autonomy: almost full autonomy. Notification channel: telegram or whatsapp.
-The developer pushes; agents never do. They ratify rules at the next plan approval.
+The developer pushes, and the scheduled run pushes `data/events.json`; agents never do. They ratify rules at the next plan approval.
 
 ## Tools <!-- roles: expert coder planner review auditor curator -->
 PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe
@@ -30,10 +30,10 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 | cookbook_add | `bash tools/cookbook_add.sh` | add a cookbook entry and its index line |
 | phaseend_index | `PY tools/phaseend_index.py` | assemble and archive a PhaseEnd; `history` rebuilds `docs/PHASE_HISTORY.md` |
 | genend_index | `PY tools/genend_index.py` | assemble a GenerationEnd |
-| commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes |
+| commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes (agents never push) |
 | run | `bash tools/run.sh` | any command that may print >40 lines |
 | curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
-| conciertos | `.venv/Scripts/python.exe -m conciertos run [--no-telegram] [--source NAME]` / `probe` | scrape sources switched on in `sources.toml`, update `data/events.json`, Telegram; prints HEALTH, COUNTS, UNIQUE per source; `probe` = per-source health; `scheduled [--no-telegram]` = Task Scheduler entry (lock, log, catch-up, alerts) |
+| conciertos | `.venv/Scripts/python.exe -m conciertos run [--no-telegram] [--source NAME]` / `probe` | scrape sources switched on in `sources.toml`, update `data/events.json`, Telegram; prints HEALTH, COUNTS, UNIQUE per source; `probe` = per-source health; `scheduled [--no-telegram] [--no-publish]` = Task Scheduler entry (lock, log, catch-up, alerts, commit+push `data/events.json`) |
 | schedule | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 install\|status\|run\|remove` | the Windows Task Scheduler job `ConciertosTracker`; guide `docs/ops/scheduling.md` |
 
 ## Skills <!-- roles: expert planner -->
@@ -41,12 +41,12 @@ PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.ex
 - (none yet)
 
 ## Paths <!-- roles: claude expert coder planner review auditor curator -->
-- Oracles (the ground truth X3 names): saved pages `tests/fixtures/*.html`; prototype `Conciertos/` (reference, never edited, untracked)
+- Oracles (the ground truth X3 names): saved pages `tests/fixtures/*.html`; prototype now in `docs/retired/Conciertos/` (reference, never edited)
 - Data: `data/events.json` (the one data file)
 - Generated (never hand-edited, H1): `data/events.json` (written by `conciertos run`)
-- Hand-edited: `sources.toml` (repo root: `name = true|false` per source module, the one registry for run and probe), `src/conciertos/` (package; one module per source in `sources/`), `tests/`, `.github/workflows/`, `pyproject.toml`, `requirements.txt`
+- Hand-edited: `sources.toml` (repo root: `name = true|false` per source module, the one registry for run and probe), `src/conciertos/` (package; one module per source in `sources/`), `index.html`, `assets/` (the Pages site), `tests/`, `.github/workflows/`, `pyproject.toml`, `requirements.txt`
 - Runtime (gitignored): `var/` — `monitor.json` state, `logs/run-YYYY-MM-DD.log`, run lock; never committed
-- Secrets: `Conciertos/config.json` (Telegram token, gitignored): never Read whole, print, log or commit; code `json.load`s it
+- Secrets: `Conciertos/config.json` (Telegram token, gitignored; the only file left in `Conciertos/`): never Read whole, print, log or commit; code `json.load`s it
 - Scratch: all of a phase's work in `.run/` goes under `.run/<phase>/` (gitignored; never the system temp), nowhere
   else in `.run/`. It is a temp folder only, never a home for long-term content: what the project needs lives in its
   proper place in the repo, and nothing tracked points into `.run/`. A tool or coder deletes the copies it made
@@ -77,7 +77,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
 - `docs/ops/INDEX.md` — setup, env, pins, per-topic ops notes
-- `docs/ops/decisions.md` — standing decisions (La Tiquetera kept, scheduling on the PC, who pushes)
+- `docs/ops/decisions.md` — standing decisions (La Tiquetera kept, scheduling on the PC, who pushes: the scheduled run and the developer, never agents); `docs/ops/publishing.md` — the Pages site
 - `cookbook/INDEX.md` — techniques, grep by tag
 - `rules/INDEX.md` — full rule texts
 - `phase-ends/TASK_INDEX.md`, `phase-ends/RESEARCH_INDEX.md` — what was done and what was learned
