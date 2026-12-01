@@ -13,7 +13,7 @@ rules `rules/INDEX.md`; techniques `cookbook/INDEX.md`; ops detail `docs/ops/IND
 Who: Sebas. Experience: beginer. Domain: none.
 Preferences: recommendations, not questions. Plain-English recaps at phase end. A notification
 whenever anything waits on them. Autonomy: almost full autonomy. Notification channel: telegram or whatsapp.
-The developer pushes, and the scheduled run pushes `data/events.json`; agents never do. They ratify rules at the next plan approval.
+The developer pushes; agents never do (the scheduled run alone pushes `data/events.json`). They ratify rules at the next plan approval.
 
 ## Tools <!-- roles: expert coder planner review auditor curator -->
 PY = C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe
