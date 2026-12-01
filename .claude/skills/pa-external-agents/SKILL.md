@@ -5,7 +5,7 @@ description: External coders in a PA 3.3 project — a task's coding on an OpenR
 # External coders
 
 An external coder is our `pa-coder` running on another provider's model, in its own headless Claude Code process,
-started by the task's expert with `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py run`. Only the coding moves: experts, retrievers, the
+started by the task's expert with `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py run`. Only the coding moves: experts, retrievers, the
 planner and you stay on Claude.
 
 What it keeps from an in-house coder:
@@ -13,7 +13,7 @@ What it keeps from an in-house coder:
 - PA3's guards, its journal entries and its cards ("External coder · T4.c1", naming the model).
 
 What differs:
-- Its lookups go through `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py ask "<question>"`. The mod spawns `retriever-code` (Haiku, on the
+- Its lookups go through `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py ask "<question>"`. The mod spawns `retriever-code` (Haiku, on the
   subscription) and the answer comes back.
 - Corrections reach it at its next tool break.
 - It reads only the project and system folders, writes only inside the project, and has no web: its web needs go to
@@ -45,13 +45,13 @@ What differs:
    - One guardrail covers a whole key. When two models are best on different hosts, use **one key per model** (one
      config each, e.g. `openrouter-deepseek` and `openrouter-glm`).
 4. The setup's result reaches you at the developer's next message. Explain a failure from the table below. On a
-   success, run `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py check` and show its lines, then go on to the project's settings.
+   success, run `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py check` and show its lines, then go on to the project's settings.
 
 The key lives only in `~/.claude/pa3-ext/<config>/settings.json` on that machine. A project that runs in WSL needs
 the setup run in WSL too.
 
 ## The project's settings (yours to write, from the conversation)
-Ask the developer per config and per model what each is for, then write exactly that with `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py set`:
+Ask the developer per config and per model what each is for, then write exactly that with `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py set`:
 - `--coder <config>/<alias>`: the default coder for tasks the plan does not name (`--coder in-house` removes it);
 - `--lanes <config>=4`: how many run at once per backend;
 - `--max-coders <n>`;
@@ -62,7 +62,7 @@ Ask the developer per config and per model what each is for, then write exactly 
 - `--use off`: not used in this project;
 - `--remind off`: stops the session-start reminder.
 
-`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py set --show` prints the block. Never edit pa.json's `external` by hand; the developer may.
+`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py set --show` prints the block. Never edit pa.json's `external` by hand; the developer may.
 
 Then write the how and when, in the developer's words, as a section of HOW_WE_WORK.md of at most three lines, e.g.:
 
@@ -81,20 +81,20 @@ Each external model and each codebase brings its own friction: DeepSeek chained 
 early, and bfm's coders needed its disassembler. PA3 heals it without waiting for the developer:
 1. **The fence.** An external coder reads only the project and system folders and writes only inside the project
    (Claude Code's read fence and project-anchored edit rules). A folder outside the project its tools must read (bfm's
-   Ghidra) is the developer's to allow: `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py set --dir <path>` (never a home, root or secrets
+   Ghidra) is the developer's to allow: `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py set --dir <path>` (never a home, root or secrets
    folder); `--drop-dir` removes it.
 2. **The judge.** Auto mode cannot run on another provider's model, so a command no rule allows goes to PA3's judge
    (Opus 5.5 at medium, on the subscription): it refuses anything that reaches the network (web needs go to the
    expert's web retriever) or a path outside the project, and otherwise decides as auto mode would, under PA3's policy
    for external coders. What it allows with a narrow rule (`Bash(objdump:*)`) is learned for the project and
-   never judged again; a refusal is remembered too. `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py runs` lists what it learned; `set --forget
+   never judged again; a refusal is remembered too. `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py runs` lists what it learned; `set --forget
    <rule>` drops one.
 3. **Learning mode.** A model new to the project runs one coder at a time there until a run comes back clean: no
    denial, no read-guard failure, a proper report, no note added after it (what the judge allowed or learned, and a
    sandbox collision between coders, don't count). Then it gets the project's lanes; a run that meets friction later
    puts it back to one at a time. A project with one lane sees no change.
 4. **The check-in after each coder.** A finished external coder's report ends with `HEALTH` lines when it met friction
-   (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py health <label>` prints them for any run). The task's expert reads them at once, corrects the
+   (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py health <label>` prints them for any run). The task's expert reads them at once, corrects the
    coders still running, adjusts its next brief, and writes down what later coders need with its evidence and date:
    `set --note "<text>"` (every external coder in this project) or `set --model-note <config>/<alias> "<text>"` (every
    coder on that model, in every project). Each note reaches you as a notice, `‹pa› FYI, nothing to ask: …`, with its
@@ -102,13 +102,13 @@ early, and bfm's coders needed its disassembler. PA3 heals it without waiting fo
    nothing.
 5. **What only the developer decides** reaches you as `EXT-HEALTH:` lines in an expert's report (a folder outside the
    project, the lanes, which work suits a model): tell the developer each in plain words with its evidence, and apply
-   only what they approve, with `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py set` (`--dir`, `--lanes …`, `--effort`, or `--allow "<rule>"`
+   only what they approve, with `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py set` (`--dir`, `--lanes …`, `--effort`, or `--allow "<rule>"`
    for an allow rule they want in `.claude/settings.json`, which in-house agents get too).
 6. After a phase closes, when external coders ran since the last review, the close notice asks you to start the
    `auditor` with `EXTERNAL REVIEW · PHASE <n>` (in the background, once the close is released). It reads every run
-   since the last review against what is in force (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py runs`: notes, learned rules, learning mode,
+   since the last review against what is in force (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py runs`: notes, learned rules, learning mode,
    settings): did each fix work, what still hurts, how the project should use its external coders. Its `EXT-HEALTH:`
-   lines are handled as in step 5; an `EXT-SET:` line is a `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/pa_ext.py set` change (`--effort max`,
+   lines are handled as in step 5; an `EXT-SET:` line is a `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/pa_ext.py set` change (`--effort max`,
    `--drop-note 2`, `--forget <rule>`, `--lanes …`), asked and applied the same way.
 
 ## Costs and safety

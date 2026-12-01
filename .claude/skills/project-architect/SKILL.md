@@ -5,10 +5,10 @@ description: Standing rules, contracts and house style for Project Architect 3.0
 # House rules
 
 ## 0. Where things live; precedence
-Live plan: `phase-ends/current/PHASE_PLAN.md`, frozen at approval, changed only through `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/plan_edit.py`.
+Live plan: `phase-ends/current/PHASE_PLAN.md`, frozen at approval, changed only through `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/plan_edit.py`.
 Standing facts, tools, paths, conventions, decisions: `HOW_WE_WORK.md`, the card. Each role reads it as
-`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/card.py slice <role>`, never the file whole. Full rule texts: `rules/INDEX.md` → `rules/<id>.md`.
-Outcomes settled in conversation that bind work (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/records.py inforce --binds-work`; the expert brief's
+`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/card.py slice <role>`, never the file whole. Full rule texts: `rules/INDEX.md` → `rules/<id>.md`.
+Outcomes settled in conversation that bind work (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/records.py inforce --binds-work`; the expert brief's
 `OUTCOMES IN FORCE` block) bind experts and planners like the card: an expert raises a conflict as a question, a plan names it.
 Techniques: `cookbook/INDEX.md` → `cookbook/C<nnnn>.md` (grep the index, read one file). Reports: `research/INDEX.md`.
 Constitution: `PROJECT_CONTEXT.md`, never edited; its older wording yields to these rules and to `GENERATION_PLAN.md`.
@@ -46,7 +46,7 @@ Contracts (≤ 300 tokens each):
 - Coder report: starts with one plain word, `done`, `question` or `blocked`, then what changed and the commit, and one line
   on what it deleted and left in its scratch.
 - Retriever brief: `QUESTION · FOR · SCOPE · CAP · REPORT yes|auto · KNOWN`; return: the answer only, `REPORT: pending/<file>`
-  first when a report was written (the expert runs `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/research_add.py adopt` and cites the id).
+  first when a report was written (the expert runs `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/research_add.py adopt` and cites the id).
 Handoff: when the harness says the context threshold was reached, finish the change in hand until it builds and its tests
 pass, start nothing new, write `TASK_PROGRESS.md` (verbose: done, in flight, hypotheses rejected with evidence, current
 hypothesis, next five steps, gotchas, state to carry verbatim), commit only what is green (anything mid-way stays
@@ -56,7 +56,7 @@ uncommitted, saved as `TASK_PROGRESS.patch` beside it), return `handoff`. The re
 A command that may print more than ~40 lines runs through `bash tools/run.sh <name> -- <cmd>` (log in
 `.run/<phase>/logs/`, tail printed). Never dump JSON, CSV, directory listings, or diffs of generated files into the conversation. When the harness
 spills a result to `tool-results/*.txt`, grep or tail it; never read it whole. A file over `guard.whole_read_chars`
-(20,000 chars by default) is outlined first (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/outline.py <path>`), then Read by range; a Read, or a shell
+(20,000 chars by default) is outlined first (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/outline.py <path>`), then Read by range; a Read, or a shell
 read (`cat`, `sed`, `head`, `tail`) without a narrowing range, of such a file is denied for every role. Scripts, not inline `python -c` or
 one-liner chains. Never read `phase-ends/*/logs/`, `research/` bodies, PhaseEnds or `docs/retired/`: dispatch a retriever.
 Model-read files (plans, summaries, logs, reports) are terse: telegraphic markdown, code notation for code facts,
@@ -114,8 +114,8 @@ Consult before, capture after. Grep `cookbook/INDEX.md` and `rules/INDEX.md` for
 work; add a technique with `bash tools/cookbook_add.sh`, never by editing a giant file. The expert banks what each coder
 learned when that coder reports, before it spawns the next coder. Every task ends with a full log
 (`logs/T<n>.md`) and a summary (`tasks/T<n>.md`, ≤ 150 lines); the next task reads summaries only. Retriever findings go to
-`research/R<N>-<nnn>.md` through `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/research_add.py`; experts cite report ids and never read the bodies. Mark
-gotchas `generalizable:` (→ cookbook) or `workflow:` (→ a skill via `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/skill_add.py`). Mark
+`research/R<N>-<nnn>.md` through `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/research_add.py`; experts cite report ids and never read the bodies. Mark
+gotchas `generalizable:` (→ cookbook) or `workflow:` (→ a skill via `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/skill_add.py`). Mark
 decisions `binding:` (→ `HOW_WE_WORK.md ## Standing decisions`). Write context-dependent findings during the
 task that produced them, before any handoff; a fresh context cannot reconstruct them. A tooling, path, hook or environment
 change updates `HOW_WE_WORK.md` (and `docs/ops/`) in the same task.

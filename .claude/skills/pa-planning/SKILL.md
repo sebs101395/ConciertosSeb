@@ -11,27 +11,27 @@ with no view). You never write `GENERATION_PLAN.md` or
 
 ## 0. Before drafting
 Your brief says the kind, what the developer decided (`DECIDED`) and where to start (`POINTERS`). Claude has already
-settled the deferred items with the developer at a generation start (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/discussion.py triage`); their
+settled the deferred items with the developer at a generation start (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/discussion.py triage`); their
 statuses are in `DECIDED`. Take what is decided as given; what is still open goes in your report, never a guess.
 
 ## 1. Inputs
 - **Generation plan:** `PROJECT_CONTEXT.md` (the constitution: vision, decisions, roadmap sketch);
-  `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/card.py slice planner` (never the whole card); the previous `phase-ends/GenerationEnd_<G-1>.md`, or
+  `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/card.py slice planner` (never the whole card); the previous `phase-ends/GenerationEnd_<G-1>.md`, or
   `phase-ends/LEGACY_INDEX.md` and the last three PhaseEnds through `retriever-digest` for a migrated project;
   `docs/corpus/README.md` and the files it points at, when present. The triaged items: a `deferred:<P>` item goes in
   phase P's scope, a `deferred:gen<N>` item stays out with one line of reason, a `dropped` item is ignored.
-- **Phase plan:** the phase's entry via `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/plan_edit.py show --gen-phase <id>` (never `GENERATION_PLAN.md`
-  whole); `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/card.py slice planner`; the task-line grammar via `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/plan_edit.py grammar`; the
+- **Phase plan:** the phase's entry via `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/plan_edit.py show --gen-phase <id>` (never `GENERATION_PLAN.md`
+  whole); `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/card.py slice planner`; the task-line grammar via `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/plan_edit.py grammar`; the
   previous PhaseEnd (or `phase-ends/LEGACY_INDEX.md`); a grep of `cookbook/INDEX.md`, `rules/INDEX.md`,
   `phase-ends/RESEARCH_INDEX.md` and `phase-ends/TASK_INDEX.md` for the phase's subjects; `phase-ends/current/REPLAN.md`
   when present, which is then your brief. Every deferred item `launch.py --state-json` lists for this phase gets exactly
   one `## Triage` line: `- <id>: T<n>`, `- <id>: postpone: <phase>` or `- <id>: drop`, each with ` -- <reason>`;
   `- (none)` when there are none (approve refuses a gap).
 - `docs/PRE_PA3_STATE.md`, when present: where the project stood at its intake, for both kinds of plan; newer records win.
-- A file over the whole-read threshold is outlined first (`C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/outline.py <path>`), then read by range. For the
+- A file over the whole-read threshold is outlined first (`"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/outline.py <path>`), then read by range. For the
   codebase and the outside world use retrievers in the background (`retriever-code`, `retriever-digest`,
   `retriever-web`) with `REPORT: yes`; never Explore, Plan or general-purpose agents. When they are back, run
-  `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/research_add.py adopt` once and cite the report ids it prints.
+  `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/research_add.py adopt` once and cite the report ids it prints.
 
 ## 2. A generation plan
 A generation is an evolutionary leap, not a version bump. Each phase produces something runnable and testable and ends in
@@ -49,6 +49,8 @@ the title says the work first: a task from an inbox item puts its id last, `titl
 (I4)`, never `I4: …`. The rest is added when it helps the expert: files and methods, a `verify:` command, the `coder:` tier, `effort:`
 (medium by default), the task summaries to read, dependencies, an `est-ctx`, and `review: yes` when the developer must
 sift results.
+Tasks run one at a time, in plan order once their dependencies are done. A `review: yes` task ends in a stop that waits
+for the developer, and no task starts until they answer; an expert's question waits the same way.
 When `.claude/pa.json` has `external.coder` (external coders are set up), give each task that a coder will do a
 recommended `coder:` with a one-line reason in its `note:`, read against the card's `## External coders` section
 when it has one. Monotonous, well-tested work goes to the external coder (`coder: <config>/<alias>`, e.g. "47
@@ -83,8 +85,8 @@ of this project, unless `PROJECT_CONTEXT.md` names the harness as the product.
 ## 6. Writing and reporting
 - Draft to `.run/GENERATION_PLAN.draft.md` or `.run/PHASE_PLAN.draft.md` (or the brief's `OUT`): exactly the text that
   will become the plan. Write it once; trim with `Edit`, never a second whole `Write`. Keep every line under 4,000
-  characters, and the `Milestone:` header on one line, as `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/plan_edit.py` reads it. Lint a phase draft with
-  `C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe tools/plan_edit.py lint <draft>` and fix every ERROR.
+  characters, and the `Milestone:` header on one line, as `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/plan_edit.py` reads it. Lint a phase draft with
+  `"C:/Users/Soporte Inteccon/AppData/Local/Python/pythoncore-3.15-64/python.exe" tools/plan_edit.py lint <draft>` and fix every ERROR.
 - Return the short report the agent file names: the draft's path, the lint, the research ids, the `DECIDE:` items, and
   for a phase plan the previous PhaseEnd's `Rules proposed` lines and `phase-ends/current/AUDIT.md`'s `- Tool candidate:`
   and `- Rule candidate:` lines (each with its saving and size; one the draft already schedules says `(drafted as T<n>)`).

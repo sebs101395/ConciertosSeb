@@ -52,27 +52,27 @@
     },
     ".claude/commands/bench.md": {
       "base": null,
-      "sha": "5689bad32d8990ede2a8d282f56a55ff22e5f4298c68a41973c94a32c505cece",
+      "sha": "fad852a4e4aff4280cda1ca49dce20908f7134664dce6561b5a715b77bf4b138",
       "user": null
     },
     ".claude/commands/pa-bugreport.md": {
       "base": null,
-      "sha": "3be045f76226c9de7b21cd48288888a319b1c00bdeb22ec379f43cce4b85760d",
+      "sha": "c5538d3857c21a7ab2bed63d5f5aba2c4d66cf4ef1daa04114debca59d66d887",
       "user": null
     },
     ".claude/skills/pa-external-agents/SKILL.md": {
       "base": null,
-      "sha": "6855d937382a4e1b29f383f883bc9c90df750be67cc2c76e023bef2c83fb2cab",
+      "sha": "ddc336f22326f9638c70f79bf1ce082535b53d1ffdc3e28fceb98622ed10b9b4",
       "user": null
     },
     ".claude/skills/pa-planning/SKILL.md": {
       "base": null,
-      "sha": "c9d723352a2d60a9f56d9a2177c6ccccff468bb5e76cd1fa01c94eaf641ec0b7",
+      "sha": "74d832a5e3bef5f5e484194fe3e0960cea62c1b39d7abec55e23e1ef958171c2",
       "user": null
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "bdf140a71a89579a891bc0fa4d8141b4624a4d23f8dacfb0df1902c2803ca1d8",
+      "sha": "bb9b391afad6630e418f2320da935231492d60d6f2adc0682f268cbcc4824ffb",
       "user": null
     },
     "docs/project-architect.md": {
@@ -267,7 +267,7 @@
     },
     "tools/pa3_update.py": {
       "base": null,
-      "sha": "09ec6c51ce47c60e1d7df60da305428b08b40db117ddec2519148300336c5de3",
+      "sha": "2fc4d4fb1eaedd82f3f0c16c45d32e03c41dd1abb22e37bdd3ffde84053cf648",
       "user": null
     },
     "tools/pa_bugreport.py": {
@@ -277,7 +277,7 @@
     },
     "tools/pa_ext.py": {
       "base": null,
-      "sha": "c32a5b3972ea97ee095a3433aab94fec06d4c00c444e322f7fd77b688afb3378",
+      "sha": "5a83e90c9f3ef4814ddf938c5f1ec3b162a7e0f855c5f07309c161fe06737af7",
       "user": null
     },
     "tools/phaseend_index.py": {
@@ -337,9 +337,9 @@
     }
   },
   "format": 1,
-  "git": "9f58f49",
-  "installed": "2026-11-30T14:57:51Z",
+  "git": "52ee8ce",
+  "installed": "2026-12-01T15:27:02Z",
   "package": null,
-  "phase": "3.33.3",
-  "upstream_version": "3.33.3"
+  "phase": "3.33.4",
+  "upstream_version": "3.33.4"
 }
