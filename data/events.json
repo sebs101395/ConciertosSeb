@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-15T10:39:30-05:00",
+  "updated": "2026-12-16T08:48:50-05:00",
   "events": [
     {
       "id": "1d88d3025c0704ba",
@@ -6192,45 +6192,45 @@
   "health": [
     {
       "source": "elcorazon",
-      "status": "OK",
-      "count": 12,
-      "error": ""
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
     },
     {
       "source": "idartes",
-      "status": "OK",
-      "count": 3,
-      "error": "items 3 kept 3"
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
     },
     {
       "source": "latiquetera",
-      "status": "OK",
-      "count": 2,
-      "error": ""
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)"
     },
     {
       "source": "plazamayor",
       "status": "FAIL",
       "count": 0,
-      "error": "0 results"
+      "error": "ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)"
     },
     {
       "source": "teatrometropolitano",
-      "status": "OK",
-      "count": 3,
-      "error": "items 3 kept 3"
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
     },
     {
       "source": "ticketmaster",
-      "status": "OK",
-      "count": 15,
-      "error": ""
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectError: [Errno 11001] getaddrinfo failed"
     },
     {
       "source": "tuboleta",
-      "status": "OK",
-      "count": 46,
-      "error": ""
+      "status": "FAIL",
+      "count": 0,
+      "error": "ConnectTimeout: _ssl.c:1129: The handshake operation timed out"
     }
   ]
 }
