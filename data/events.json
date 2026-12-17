@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-16T12:01:13-05:00",
+  "updated": "2026-12-17T09:04:27-05:00",
   "events": [
     {
       "id": "1d88d3025c0704ba",
@@ -11,7 +11,7 @@
       "date_raw": "viernes, 19 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/tiesto/",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-19",
       "date_status": "ok",
       "time": "20:00",
@@ -32,7 +32,7 @@
       "date_raw": "viernes, 26 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/mago-de-oz/",
       "first_seen": "2026-11-30T09:28:01-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-26",
       "date_status": "ok",
       "time": "20:00",
@@ -45,6 +45,27 @@
       "venue_status": "ok"
     },
     {
+      "id": "37281ea4d95a8a6a",
+      "source": "elcorazon",
+      "city": "Bogotá",
+      "title": "EL MONO ZABALETA: 20 AÑOS DE HISTORIA MUSICAL",
+      "venue": "Corazón de Bogotá",
+      "date_raw": "sábado, 27 febrero - 2027",
+      "url": "https://elcorazondebogota.com/eventos/el-mono-zabaleta-20-anos-de-historia-musical/",
+      "first_seen": "2026-12-17T09:04:27-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
+      "date": "2027-02-27",
+      "date_status": "ok",
+      "time": "20:00",
+      "price_min": null,
+      "currency": null,
+      "image": "https://elcorazondebogota.com/wp-content/uploads/2026/08/el-mono-zabaleta-20-anos-de-historia-musical.jpg",
+      "status": "active",
+      "detail_fetched": "2026-12-17T09:04:21-05:00",
+      "links": [],
+      "venue_status": "ok"
+    },
+    {
       "id": "474e2fcbe2fb0048",
       "source": "elcorazon",
       "city": "Bogotá",
@@ -53,7 +74,7 @@
       "date_raw": "viernes, 05 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/maluma/",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-05",
       "date_status": "ok",
       "time": "21:00",
@@ -102,7 +123,7 @@
       "price_min": null,
       "currency": null,
       "image": "https://elcorazondebogota.com/wp-content/uploads/2026/11/Novena_800x552.jpg",
-      "status": "active",
+      "status": "removed",
       "detail_fetched": "2026-12-15T10:39:28-05:00",
       "links": [],
       "venue_status": "ok"
@@ -116,7 +137,7 @@
       "date_raw": "jueves, 18 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/miranda-lali-bailar-o-morir-tour/",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-18",
       "date_status": "ok",
       "time": "21:00",
@@ -158,7 +179,7 @@
       "date_raw": "domingo, 20 diciembre - 2026",
       "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha/",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-20",
       "date_status": "ok",
       "time": "19:00",
@@ -179,7 +200,7 @@
       "date_raw": "domingo, 07 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/maluma-tercera-fecha/",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-07",
       "date_status": "ok",
       "time": "20:00",
@@ -242,7 +263,7 @@
       "date_raw": "sábado, 06 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/maluma-segunda-fecha/",
       "first_seen": "2026-12-02T20:00:17-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-06",
       "date_status": "ok",
       "time": "21:00",
@@ -250,7 +271,7 @@
       "currency": null,
       "image": "https://elcorazondebogota.com/wp-content/uploads/2026/12/Maluma_Editables_6_800x552-1.jpg",
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:44-05:00",
+      "detail_fetched": "2026-12-17T09:04:21-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -305,7 +326,7 @@
       "date_raw": "martes, 09 febrero - 2027",
       "url": "https://elcorazondebogota.com/eventos/maluma-cuarta-fecha/",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-09",
       "date_status": "ok",
       "time": "21:00",
@@ -313,7 +334,7 @@
       "currency": null,
       "image": "https://elcorazondebogota.com/wp-content/uploads/2026/12/Maluma_9_800x552-1.jpg",
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:44-05:00",
+      "detail_fetched": "2026-12-17T09:04:21-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -326,7 +347,7 @@
       "date_raw": "jueves, 17 diciembre - 2026",
       "url": "https://elcorazondebogota.com/eventos/fucks-news-2026/",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-17",
       "date_status": "ok",
       "time": "19:00",
@@ -368,7 +389,7 @@
       "date_raw": "viernes, 18 diciembre - 2026",
       "url": "https://elcorazondebogota.com/eventos/alcolyrikoz/",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-18",
       "date_status": "ok",
       "time": "20:00",
@@ -389,7 +410,7 @@
       "date_raw": "sábado, 19 diciembre - 2026",
       "url": "https://elcorazondebogota.com/eventos/despecho-a-2-voces-jessi-uribe-paola-jara-segunda-fecha-3/",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "19:00",
@@ -431,7 +452,7 @@
       "date_raw": "19 de Diciembre - 5:00 pm",
       "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-lleva-la-musica-coral-navidena-la-localidad-de-rafael-uribe",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "17:00",
@@ -452,7 +473,7 @@
       "date_raw": "20 de Diciembre - 2:00 pm",
       "url": "https://www.idartes.gov.co/es/agenda/presentacion/tortazo-navideno",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-20",
       "date_status": "ok",
       "time": "14:00",
@@ -578,7 +599,7 @@
       "date_raw": "18 de Diciembre - 4:00 pm",
       "url": "https://www.idartes.gov.co/es/agenda/presentacion/culturas-en-comun-presenta-al-coro-voces-de-luz-en-su-programacion-navidena-0",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-18",
       "date_status": "ok",
       "time": "16:00",
@@ -641,7 +662,7 @@
       "date_raw": "Viernes 18 de diciembre 2026",
       "url": "https://latiquetera.com/site/patio-de-baile/events/view/patio-de-baile-el-porro-diciembre-2026",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-18",
       "date_status": "ok",
       "time": "20:00",
@@ -767,7 +788,7 @@
       "date_raw": "La Milonga y El Porro en el Claustro",
       "url": "https://latiquetera.com/site/patio-de-baile",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-18",
       "date_status": "ok",
       "time": "20:00",
@@ -830,7 +851,7 @@
       "date_raw": "jue. 28 ene. 2027 - 19:00",
       "url": "https://teatrometropolitano.com/programacion/eventos/andres-orozco-estrada-y-gurzenich-orchester-koln-alemania/388",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-01-28",
       "date_status": "ok",
       "time": "19:00",
@@ -851,7 +872,7 @@
       "date_raw": "sáb. 19 dic. 2026 - 18:00",
       "url": "https://teatrometropolitano.com/programacion/eventos/la-navidad-por-el-mundo-el-musical/387",
       "first_seen": "2026-11-27T12:17:41-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "18:00",
@@ -872,7 +893,7 @@
       "date_raw": "dom. 07 mar. 2027 - 19:00",
       "url": "https://teatrometropolitano.com/programacion/eventos/lp-all-is-not-lost-2027/389",
       "first_seen": "2026-11-27T12:17:41-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-03-07",
       "date_status": "ok",
       "time": "19:00",
@@ -956,7 +977,7 @@
       "date_raw": "This is Our Dream Tour Latam | 20 de Febrero de 2027",
       "url": "https://www.ticketmaster.co/event/fuerza-regida-tour-2027",
       "first_seen": "2026-11-25T14:00:02-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -977,7 +998,7 @@
       "date_raw": "Canto Pa No Llorar Tour | 20 de Febrero de 2027",
       "url": "https://www.ticketmaster.co/event/timo",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-20",
       "date_status": "ok",
       "time": "20:00",
@@ -1040,7 +1061,7 @@
       "date_raw": "28 de febrero de 2027",
       "url": "https://www.ticketmaster.co/event/motionless-in-white-the-come-to-latin-america-tour-bogota-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-28",
       "date_status": "ok",
       "time": "20:00",
@@ -1061,7 +1082,7 @@
       "date_raw": "(sic)EST STADIUM TOUR | 16 de Septiembre de 2027",
       "url": "https://www.ticketmaster.co/event/slipknot",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1103,7 +1124,7 @@
       "date_raw": "The Last King | 4 de noviembre de 2027",
       "url": "https://www.ticketmaster.co/event/don-omar-bogota-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1124,7 +1145,7 @@
       "date_raw": "6 de marzo de 2027",
       "url": "https://www.ticketmaster.co/event/lp-all-is-not-lost-2027",
       "first_seen": "2026-11-24T14:00:03-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-03-06",
       "date_status": "ok",
       "time": "21:00",
@@ -1166,7 +1187,7 @@
       "date_raw": "Para Llorar Bailando Tour | 17 de abril de 2027",
       "url": "https://www.ticketmaster.co/event/nanpa-basico-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-17",
       "date_status": "ok",
       "time": "21:30",
@@ -1208,7 +1229,7 @@
       "date_raw": "13 de noviembre de 2027",
       "url": "https://www.ticketmaster.co/event/luis-miguel-bogota-2027",
       "first_seen": "2026-12-07T20:00:15-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1229,7 +1250,7 @@
       "date_raw": "4 de junio de 2027",
       "url": "https://www.ticketmaster.co/event/ke-personajes-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-06-04",
       "date_status": "ok",
       "time": "21:30",
@@ -1292,7 +1313,7 @@
       "date_raw": "Fabric | 6 de febrero de 2027",
       "url": "https://www.ticketmaster.co/event/fabric",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-06",
       "date_status": "ok",
       "time": "22:00",
@@ -1300,7 +1321,7 @@
       "currency": "COP",
       "image": "https://cdn.getcrowder.com/images/f108dd64-6188-41de-80f9-025ecd6ac5f4-fabric-bogota-07640-x-640.jpg",
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:38-05:00",
+      "detail_fetched": "2026-12-17T09:04:14-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -1355,7 +1376,7 @@
       "date_raw": "15 de abril de 2027",
       "url": "https://www.ticketmaster.co/event/wu-tang-forever-the-final-chamber",
       "first_seen": "2026-12-15T10:39:30-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-15",
       "date_status": "ok",
       "time": "21:30",
@@ -1376,7 +1397,7 @@
       "date_raw": "24 de Abril de 2027",
       "url": "https://www.ticketmaster.co/event/ed-maverick-saery-tour",
       "first_seen": "2026-12-15T10:39:30-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-24",
       "date_status": "ok",
       "time": "21:00",
@@ -1460,7 +1481,7 @@
       "date_raw": "The Last King | 6 y 7 de noviembre de 2027",
       "url": "https://www.ticketmaster.co/event/don-omar-medellin-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1481,7 +1502,7 @@
       "date_raw": "Caifanes | Medellin - 11 de abril de 2027",
       "url": "https://www.ticketmaster.co/event/caifanes-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-11",
       "date_status": "ok",
       "time": "19:00",
@@ -1502,7 +1523,7 @@
       "date_raw": "Camisa de Fuerza Latam 2027 | 30 de abril de 2027",
       "url": "https://www.ticketmaster.co/event/kase-o-medellin-2027",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1544,7 +1565,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/all-access-2027",
       "first_seen": "2026-11-24T10:00:04-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1572,7 +1593,7 @@
       "price_min": 34585,
       "currency": "COP",
       "image": "http://www.tuboleta.com/sites/default/files/imported-images/images/catalog/product/xlarge/be231025-2752-4ac8-86a8-e3a23d0815c2_4.jpg",
-      "status": "active",
+      "status": "removed",
       "detail_fetched": "2026-12-11T08:48:02-05:00",
       "links": [],
       "venue_status": "ok"
@@ -1607,7 +1628,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/plan-separa-tuboleta",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1649,7 +1670,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/lolabum-y-thaissa",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-17",
       "date_status": "ok",
       "time": "19:30",
@@ -1691,7 +1712,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/navidad-filarmonica-gala-benefica-fundacion-cran-0",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1712,7 +1733,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/asistencia-tuboleta",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1796,7 +1817,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/pasala-tuboleta",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1838,7 +1859,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/ruta-daviarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1901,7 +1922,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/navidad-filarmonica",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1964,7 +1985,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/fidelio-opera-de-ludwig-van-beethoven",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -1994,6 +2015,27 @@
       "image": "http://www.tuboleta.com/sites/default/files/imported-images/images/catalog/product/xlarge/b840028f-9f4a-4ac7-bbbc-493f1e01d06c.jpg",
       "status": "removed",
       "detail_fetched": "2026-11-27T11:28:42-05:00",
+      "links": [],
+      "venue_status": "ok"
+    },
+    {
+      "id": "5c7d69c93bed9241",
+      "source": "tuboleta",
+      "city": "Bogotá",
+      "title": "Swiss Piano Trío (Suiza), trío con piano",
+      "venue": "Sala de Conciertos de la Biblioteca Luis Ángel Arango",
+      "date_raw": "Consultar fecha",
+      "url": "https://www.tuboleta.com/es/eventos/swiss-piano-trio-suiza-trio-con-piano",
+      "first_seen": "2026-12-17T09:04:27-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
+      "date": null,
+      "date_status": "not_on_page",
+      "time": null,
+      "price_min": null,
+      "currency": "COP",
+      "image": "https://www.tuboleta.com/sites/default/files/imported-images/images/catalog/product/xlarge/418619de-4d7b-41d9-bf2a-50a2e6627a52_1.png",
+      "status": "active",
+      "detail_fetched": "2026-12-17T09:04:01-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -2090,7 +2132,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/luis-enrique",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-01-29",
       "date_status": "ok",
       "time": "19:30",
@@ -2145,6 +2187,27 @@
       "venue_status": "ok"
     },
     {
+      "id": "8155b8b933505c82",
+      "source": "tuboleta",
+      "city": "Bogotá",
+      "title": "MIRANDA! + LALI | BAILAR O MORIR TOUR",
+      "venue": "El Corazón de Bogotá - Arena",
+      "date_raw": "Consultar fecha",
+      "url": "https://www.tuboleta.com/es/eventos/miranda-lali-bailar-o-morir-tour",
+      "first_seen": "2026-12-17T09:04:27-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
+      "date": "2027-02-18",
+      "date_status": "ok",
+      "time": "21:00",
+      "price_min": 288000,
+      "currency": "COP",
+      "image": "https://www.tuboleta.com/sites/default/files/2026-12/Miranda.png",
+      "status": "active",
+      "detail_fetched": "2026-12-17T09:04:01-05:00",
+      "links": [],
+      "venue_status": "ok"
+    },
+    {
       "id": "8c3e10bc2069c1d3",
       "source": "tuboleta",
       "city": "Bogotá",
@@ -2153,7 +2216,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/siddhartha-tu-y-yo-y-tour-2027",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-12",
       "date_status": "ok",
       "time": "20:30",
@@ -2174,7 +2237,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/katseye-tribute-experience-latam-tour-bogota",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "17:00",
@@ -2195,7 +2258,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/maluma-loco-x-volver",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2237,7 +2300,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/bono-regalo",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2265,7 +2328,7 @@
       "price_min": 60000,
       "currency": "COP",
       "image": "https://www.tuboleta.com/sites/default/files/2026-11/Imagen_Evento%20%281%29.png",
-      "status": "active",
+      "status": "removed",
       "detail_fetched": "2026-12-14T09:05:11-05:00",
       "links": [],
       "venue_status": "ok"
@@ -2342,7 +2405,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/el-universo-de-bruckner",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2363,15 +2426,15 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/de-la-rose-latam-tour",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "20:00",
       "price_min": 82500,
       "currency": "COP",
-      "image": "http://www.tuboleta.com/sites/default/files/2026-12/De-La-Rose.png",
+      "image": "https://www.tuboleta.com/sites/default/files/2026-12/De-La-Rose.png",
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:31-05:00",
+      "detail_fetched": "2026-12-17T09:04:01-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -2384,7 +2447,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/gurzenich-orchester-colonia",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2405,7 +2468,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/parqueadero-redparking",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2426,7 +2489,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/los-melodicos-concierto-navideno",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "17:00",
@@ -2510,7 +2573,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/despecho-2-voces-jessi-uribe-paola-jara-segunda-fecha",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "19:00",
@@ -2531,7 +2594,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/los-tigres-del-norte-los-tigres-del-mundo-2026-0",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-02-06",
       "date_status": "ok",
       "time": "18:00",
@@ -2552,7 +2615,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/despecho-2-voces",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-20",
       "date_status": "ok",
       "time": "16:00",
@@ -2615,7 +2678,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/alcolirykoz-el-remate-2026-bogota",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2636,7 +2699,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/tiesto-colombia-tour-2027-medellin",
       "first_seen": "2026-11-30T20:00:14-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2657,7 +2720,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/carlos-vives-la-provincia-tour-al-sol-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2678,15 +2741,15 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/concierto-40-anos-teatro-metropolitano-gurzenich-orchester",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-01-28",
       "date_status": "ok",
       "time": "19:00",
       "price_min": 97000,
       "currency": "COP",
-      "image": "http://www.tuboleta.com/sites/default/files/imported-images/images/catalog/product/xlarge/c29c2874-e919-4cd0-91f1-739b2d7d1386_3.png",
+      "image": "https://www.tuboleta.com/sites/default/files/imported-images/images/catalog/product/xlarge/c29c2874-e919-4cd0-91f1-739b2d7d1386_3.png",
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:31-05:00",
+      "detail_fetched": "2026-12-17T09:04:01-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -2699,7 +2762,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/kraken-sinfonico-medellin",
       "first_seen": "2026-11-27T10:41:49-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-24",
       "date_status": "ok",
       "time": "19:00",
@@ -2741,7 +2804,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/rels-b-medellin-2027",
       "first_seen": "2026-12-02T20:00:17-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2749,7 +2812,7 @@
       "currency": "COP",
       "image": null,
       "status": "active",
-      "detail_fetched": "2026-12-10T08:30:31-05:00",
+      "detail_fetched": "2026-12-17T09:04:01-05:00",
       "links": [],
       "venue_status": "ok"
     },
@@ -2783,7 +2846,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/niche-sinfonico-tour-2027-medellin",
       "first_seen": "2026-11-30T09:28:01-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2804,7 +2867,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/carlos-rivera-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-04-17",
       "date_status": "ok",
       "time": "20:00",
@@ -2825,7 +2888,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/lp-all-not-lost-2027",
       "first_seen": "2026-11-24T10:00:04-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2027-03-07",
       "date_status": "ok",
       "time": "19:00",
@@ -2846,7 +2909,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/la-solar-navidena",
       "first_seen": "2026-12-07T12:00:42-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2888,7 +2951,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/fonseca-antes-que-el-tiempo-se-vaya-tour-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2909,7 +2972,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/ricardo-montaner-el-ultimo-regreso-tour-una-vuelta-mas-para-que-seas-feliz-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -2951,7 +3014,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/alejandro-sanz-y-ahora-que-medellin",
       "first_seen": "2026-11-23T10:00:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3014,7 +3077,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/camilo-tour-2027-medellin",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3035,7 +3098,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/melendi-pop-rock-tour-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3077,7 +3140,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/pitbull-im-back-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3098,7 +3161,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/latam-pass",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3119,7 +3182,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/la-marranada-decembrina",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "12:00",
@@ -3140,7 +3203,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/laura-pausini-yo-canto-world-tour-2027-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3161,7 +3224,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/la-navidad-en-el-mundo-el-musical",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-19",
       "date_status": "ok",
       "time": "18:00",
@@ -3182,7 +3245,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/anuel-aa-real-hasta-la-muerte-medellin",
       "first_seen": "2026-12-03T12:00:16-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": null,
       "date_status": "not_on_page",
       "time": null,
@@ -3203,7 +3266,7 @@
       "date_raw": "Consultar fecha",
       "url": "https://www.tuboleta.com/es/eventos/katseye-tribute-experience-latam-tour-medellin",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "date": "2026-12-20",
       "date_status": "ok",
       "time": "17:00",
@@ -3246,7 +3309,7 @@
       "time": null,
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3266,7 +3329,7 @@
       "time": null,
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-11-24T10:00:04-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3286,7 +3349,7 @@
       "time": null,
       "venue": "Por definir",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3306,7 +3369,7 @@
       "time": null,
       "venue": "Por definir",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3366,7 +3429,7 @@
       "time": null,
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -3386,7 +3449,7 @@
       "time": null,
       "venue": "Teatro Mayor Julio Mario Santo Domingo",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3406,7 +3469,7 @@
       "time": null,
       "venue": "Teatro Mayor Julio Mario Santo Domingo",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3426,7 +3489,7 @@
       "time": null,
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-11-25T14:00:02-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -3446,7 +3509,7 @@
       "time": null,
       "venue": "Teatro Mayor Julio Mario Santo Domingo",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3486,7 +3549,7 @@
       "time": null,
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-12-07T20:00:15-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -3506,7 +3569,7 @@
       "time": null,
       "venue": "El Corazón de Bogotá - Arena",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3546,7 +3609,7 @@
       "time": null,
       "venue": "Teatro Mayor Julio Mario Santo Domingo",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3566,7 +3629,7 @@
       "time": null,
       "venue": "Teatro Mayor Julio Mario Santo Domingo",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3646,7 +3709,7 @@
       "time": null,
       "venue": "Por definir",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3666,7 +3729,7 @@
       "time": null,
       "venue": "Estadio El Campín",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3686,7 +3749,7 @@
       "time": null,
       "venue": "Por definir",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3706,7 +3769,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -3746,7 +3809,7 @@
       "time": null,
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -3754,6 +3817,26 @@
           "price_min": null,
           "currency": "COP",
           "event_id": "54be34c154dbf086"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "5c7d69c93bed9241",
+      "title": "Swiss Piano Trío (Suiza), trío con piano",
+      "city": "Bogotá",
+      "date": null,
+      "time": null,
+      "venue": "Sala de Conciertos de la Biblioteca Luis Ángel Arango",
+      "first_seen": "2026-12-17T09:04:27-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
+      "links": [
+        {
+          "source": "tuboleta",
+          "url": "https://www.tuboleta.com/es/eventos/swiss-piano-trio-suiza-trio-con-piano",
+          "price_min": null,
+          "currency": "COP",
+          "event_id": "5c7d69c93bed9241"
         }
       ],
       "status": "active"
@@ -4571,7 +4654,7 @@
           "event_id": "073812f328ce5b43"
         }
       ],
-      "status": "active"
+      "status": "removed"
     },
     {
       "id": "7a964f3063bda901",
@@ -4598,7 +4681,7 @@
           "event_id": "b24c30d2f9a5065c"
         }
       ],
-      "status": "active"
+      "status": "removed"
     },
     {
       "id": "e3d5994119c9415e",
@@ -4608,7 +4691,7 @@
       "time": "19:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4628,7 +4711,7 @@
       "time": "19:30",
       "venue": "Sala Fanny Mikey",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4648,7 +4731,7 @@
       "time": "20:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4668,7 +4751,7 @@
       "time": "16:00",
       "venue": "Por definir",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "idartes",
@@ -4688,7 +4771,7 @@
       "time": "17:00",
       "venue": "Por definir",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "idartes",
@@ -4708,7 +4791,7 @@
       "time": "20:00",
       "venue": "Royal Center",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4728,7 +4811,7 @@
       "time": "19:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4755,7 +4838,7 @@
       "time": "17:00",
       "venue": "Teatro Cassio",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4775,7 +4858,7 @@
       "time": "17:00",
       "venue": "Teatro Cafam",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4795,7 +4878,7 @@
       "time": "19:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4822,7 +4905,7 @@
       "time": "14:00",
       "venue": "Por definir",
       "first_seen": "2026-11-27T12:27:19-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "idartes",
@@ -4842,7 +4925,7 @@
       "time": "19:30",
       "venue": "Teatro Colsubsidio",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4862,7 +4945,7 @@
       "time": "21:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-27T12:24:31-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4882,7 +4965,7 @@
       "time": "22:00",
       "venue": "Bonfire, Bogotá",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -4902,7 +4985,7 @@
       "time": "18:00",
       "venue": "Estadio El Campín",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -4922,7 +5005,7 @@
       "time": "21:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-12-02T20:00:17-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4942,7 +5025,7 @@
       "time": "20:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-12-07T08:59:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4962,7 +5045,7 @@
       "time": "21:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -4982,7 +5065,7 @@
       "time": "20:30",
       "venue": "Teatro Jorge Eliécer Gaitán",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5002,7 +5085,7 @@
       "time": "21:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -5010,6 +5093,13 @@
           "price_min": null,
           "currency": null,
           "event_id": "81746275f7f2e986"
+        },
+        {
+          "source": "tuboleta",
+          "url": "https://www.tuboleta.com/es/eventos/miranda-lali-bailar-o-morir-tour",
+          "price_min": 288000,
+          "currency": "COP",
+          "event_id": "8155b8b933505c82"
         }
       ],
       "status": "active"
@@ -5022,7 +5112,7 @@
       "time": "20:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-12-14T09:06:36-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -5042,7 +5132,7 @@
       "time": "20:00",
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5062,7 +5152,7 @@
       "time": "20:00",
       "venue": "Corazón de Bogotá",
       "first_seen": "2026-11-30T09:28:01-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "elcorazon",
@@ -5075,6 +5165,26 @@
       "status": "active"
     },
     {
+      "id": "37281ea4d95a8a6a",
+      "title": "EL MONO ZABALETA: 20 AÑOS DE HISTORIA MUSICAL",
+      "city": "Bogotá",
+      "date": "2027-02-27",
+      "time": "20:00",
+      "venue": "Corazón de Bogotá",
+      "first_seen": "2026-12-17T09:04:27-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
+      "links": [
+        {
+          "source": "elcorazon",
+          "url": "https://elcorazondebogota.com/eventos/el-mono-zabaleta-20-anos-de-historia-musical/",
+          "price_min": null,
+          "currency": null,
+          "event_id": "37281ea4d95a8a6a"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "id": "4ef4ba2b772e0ba8",
       "title": "Motionless in White - The Come To Latin America Tour",
       "city": "Bogotá",
@@ -5082,7 +5192,7 @@
       "time": "20:00",
       "venue": "Centro de Eventos Royal Center, Bogotá",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5102,7 +5212,7 @@
       "time": "21:00",
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-11-24T14:00:03-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5142,7 +5252,7 @@
       "time": "21:30",
       "venue": "Coliseo MedPlus, Cota",
       "first_seen": "2026-12-15T10:39:30-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5162,7 +5272,7 @@
       "time": "21:30",
       "venue": "Coliseo MedPlus, Cota",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5182,7 +5292,7 @@
       "time": "21:00",
       "venue": "Vive Claro Distrito Cultural, Bogotá",
       "first_seen": "2026-12-15T10:39:30-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5202,7 +5312,7 @@
       "time": "21:30",
       "venue": "Centro de Eventos Royal Center, Bogotá",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5242,7 +5352,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T10:00:00-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5262,7 +5372,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-12-03T12:00:16-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5302,7 +5412,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-12-11T08:48:22-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5322,7 +5432,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5342,7 +5452,7 @@
       "time": null,
       "venue": "Estadio Polideportivo Sur, Envigado",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5362,7 +5472,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5402,7 +5512,7 @@
       "time": null,
       "venue": "City Hall El Rodeo, Medellín",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -5422,7 +5532,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-12-07T12:00:42-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5442,7 +5552,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5462,7 +5572,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5502,7 +5612,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5522,7 +5632,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-30T09:28:01-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5542,7 +5652,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5562,7 +5672,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-12-02T20:00:17-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5582,7 +5692,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5622,7 +5732,7 @@
       "time": null,
       "venue": "DAVIarena",
       "first_seen": "2026-11-30T20:00:14-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5929,7 +6039,7 @@
       "time": "20:00",
       "venue": "PATIO TEATRO CLAUSTRO",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "latiquetera",
@@ -5949,7 +6059,7 @@
       "time": "20:00",
       "venue": "PATIO TEATRO CLAUSTRO",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "latiquetera",
@@ -5969,7 +6079,7 @@
       "time": "12:00",
       "venue": "CENTRO LOGISTICO DEL NORTE",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -5989,7 +6099,7 @@
       "time": "18:00",
       "venue": "Teatro Metropolitano",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -6009,7 +6119,7 @@
       "time": "18:00",
       "venue": "Teatro Metropolitano de Medellín",
       "first_seen": "2026-11-27T12:17:41-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "teatrometropolitano",
@@ -6029,7 +6139,7 @@
       "time": "17:00",
       "venue": "Teatro Universidad de Medellín",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -6049,7 +6159,7 @@
       "time": "19:00",
       "venue": "Teatro Metropolitano de Medellín",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "teatrometropolitano",
@@ -6069,7 +6179,7 @@
       "time": "19:00",
       "venue": "Teatro Metropolitano",
       "first_seen": "2026-12-10T08:30:48-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -6089,7 +6199,7 @@
       "time": "19:00",
       "venue": "Teatro Metropolitano",
       "first_seen": "2026-11-24T10:00:04-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -6116,7 +6226,7 @@
       "time": "19:00",
       "venue": "City Hall El Rodeo, Medellín",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "ticketmaster",
@@ -6136,7 +6246,7 @@
       "time": "20:00",
       "venue": "Teatro Universidad de Medellín",
       "first_seen": "2026-11-23T09:38:59-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
@@ -6156,7 +6266,7 @@
       "time": "19:00",
       "venue": "Teatro Universidad de Medellín",
       "first_seen": "2026-11-27T10:41:49-05:00",
-      "last_seen": "2026-12-16T12:01:13-05:00",
+      "last_seen": "2026-12-17T09:04:27-05:00",
       "links": [
         {
           "source": "tuboleta",
